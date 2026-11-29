@@ -1,7 +1,7 @@
 {
  "source": "guihailu/muse-backup:handoff/codex/切片链接表.md",
- "source_blob_sha": "ab22ed18ba6866485349f58e3998b4ab935243f6",
- "checked_at": "2026-11-28",
+ "source_blob_sha": "38be34306147deb52dc8c85352c42d373c6c4467",
+ "checked_at": "2026-11-29",
  "cards": [
   {
    "id": "F09",
@@ -299,6 +299,21 @@
    "article_id": "ghl-000105",
    "source_video_url": "https://www.youtube.com/watch?v=mooU3r_zFpQ",
    "published_at": "2026-11-27",
+   "status": "published",
+   "audio_language": "zh",
+   "subtitle_language": "en"
+  },
+  {
+   "id": "F21",
+   "title": "漏尽通：前五个是术，最后一个是道",
+   "description": "讲漏尽通：前五个是术，最后一个是道——瞬移、他心通、天眼、天耳、宿命通，前五个都是术；唯有漏尽通是道，能断尽烦恼才是根本。",
+   "intro": "本段讲述：讲漏尽通：前五个是术，最后一个是道——瞬移、他心通、天眼、天耳、宿命通，前五个都是术；唯有漏尽通是道，能断尽烦恼才是根本。",
+   "duration_seconds": 44.7,
+   "youtube_url": "https://www.youtube.com/shorts/TE-POBWvwgg",
+   "poster": "https://i.ytimg.com/vi/TE-POBWvwgg/hqdefault.jpg",
+   "article_id": "ghl-000105",
+   "source_video_url": "https://www.youtube.com/watch?v=mooU3r_zFpQ",
+   "published_at": "2026-11-29",
    "status": "published",
    "audio_language": "zh",
    "subtitle_language": "en"
