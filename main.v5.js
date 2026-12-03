@@ -65,7 +65,7 @@ document.querySelectorAll('.toc a[href^="#ghl-"]').forEach(function(a){
   if(read.indexOf(id)>-1){a.classList.add('done')}
   a.addEventListener('click',function(){
     var d=document.getElementById(id);
-    if(d){d.open=true;if(read.indexOf(id)<0){read.push(id);try{localStorage.setItem('ghl_read',JSON.stringify(read))}catch(e){}}}
+    if(d){d.open=true;try{localStorage.setItem('ghl_last',id)}catch(e){}if(read.indexOf(id)<0){read.push(id);try{localStorage.setItem('ghl_read',JSON.stringify(read))}catch(e){}}}
     document.querySelectorAll('.toc a.here').forEach(function(x){x.classList.remove('here')});
     a.classList.add('here');a.classList.add('done');
     cur=id;
@@ -76,7 +76,7 @@ document.querySelectorAll('.next-read a[href*="#ghl-"]').forEach(function(a){
   a.addEventListener('click',function(){
     var id=a.getAttribute('href').split('#')[1];
     var d=id&&document.getElementById(id);
-    if(d){d.open=true;if(read.indexOf(id)<0){read.push(id);try{localStorage.setItem('ghl_read',JSON.stringify(read))}catch(e){}}}
+    if(d){d.open=true;try{localStorage.setItem('ghl_last',id)}catch(e){}if(read.indexOf(id)<0){read.push(id);try{localStorage.setItem('ghl_read',JSON.stringify(read))}catch(e){}}}
   });
 });
 /* p32 入门先读：路线下一篇链点击即记目标已读（同键同格式；与接着读不同：跨页目标本页无 details 也照记，否则跨页步骤永不打勾）；同页目标同时展开；本篇已读则行内打勾 */
@@ -84,6 +84,7 @@ document.querySelectorAll('.route-next a[href*="#ghl-"]').forEach(function(a){
   a.addEventListener('click',function(){
     var id=a.getAttribute('href').split('#')[1];
     if(!id||!/^ghl-[0-9]+$/.test(id))return;
+    try{localStorage.setItem('ghl_last',id)}catch(e){}
     if(read.indexOf(id)<0){read.push(id);try{localStorage.setItem('ghl_read',JSON.stringify(read))}catch(e){}}
     var d=document.getElementById(id);
     if(d){d.open=true;}
@@ -101,7 +102,7 @@ document.querySelectorAll('.month-nav a[href^="#ghl-"]').forEach(function(a){
   });
 });
 document.querySelectorAll('.entry summary').forEach(function(s){
-  s.addEventListener('click',function(){var e=s.parentElement;if(e&&e.id){cur=e.id;window.ghlTrack('entry_open',{id:e.id});}});
+  s.addEventListener('click',function(){var e=s.parentElement;if(e&&e.id){cur=e.id;try{localStorage.setItem('ghl_last',e.id)}catch(err){}window.ghlTrack('entry_open',{id:e.id});}});
 });
 function findCur(){var best=null;document.querySelectorAll('.entry').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<=120){best=e;}});if(best){cur=best.id;var a=document.querySelector('.toc a[href="#'+cur+'"]');if(a&&!a.classList.contains('here')){document.querySelectorAll('.toc a.here').forEach(function(x){x.classList.remove('here')});a.classList.add('here');}}return cur;}
 document.getElementById('toTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
@@ -135,7 +136,7 @@ var t;document.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout
 /* 跨页锚点（10-19 分页）：旧 #sec-NN / #ghl 若不在本页，按 id→page 表重定向（保留原 hash） */
 (function(){var h=(location.hash||'').slice(1);if(!h)return;if(document.getElementById(h))return;var LG=(window.__GHL_LEGACY__||{});var t=/^sec-[0-9]+$/.test(h)?LG[h]:h;if(!t||!/^ghl-[0-9]+$/.test(t))return;var pg=(window.__GHL_IDPAGE__||{})[t];if(pg&&pg!==(window.__GHL_PAGE__||''))location.replace(pg+'#'+h);})();
 /* 旧 #sec-NN / 新 #ghl 直链（10-14）：载入时展开命中条目（原生锚点负责滚动，这里补展开） */
-(function(){var LG=(window.__GHL_LEGACY__||{});var h=(location.hash||'').slice(1);if(!h)return;var t=/^sec-[0-9]+$/.test(h)?LG[h]:h;if(!t)return;var base=t.replace(/-video$/,'');if(!/^ghl-[0-9]+$/.test(base))return;var d=document.getElementById(base);if(d){d.open=true;if(h!==base){var v=document.getElementById(h);if(v)setTimeout(function(){v.scrollIntoView({block:'center'})},80)}}})();
+(function(){var LG=(window.__GHL_LEGACY__||{});var h=(location.hash||'').slice(1);if(!h)return;var t=/^sec-[0-9]+$/.test(h)?LG[h]:h;if(!t)return;var base=t.replace(/-video$/,'');if(!/^ghl-[0-9]+$/.test(base))return;var d=document.getElementById(base);if(d){d.open=true;try{localStorage.setItem('ghl_last',base)}catch(e){}if(h!==base){var v=document.getElementById(h);if(v)setTimeout(function(){v.scrollIntoView({block:'center'})},80)}}})();
 (function(){var d=document.querySelector('details.tocm');if(d){var wide=null;function sync(){var now=window.innerWidth>960;if(now!==wide){d.open=now;wide=now;}}sync();window.addEventListener('resize',sync);}})();
 (function(){var p=document.querySelector('.intro p');if(p&&p.firstChild&&p.firstChild.nodeType===3){p.firstChild.textContent=p.firstChild.textContent.replace('💜 ','');}})();
 /* ---- 全文检索 v2（10-17 施工窗 2）：简繁归一 + 多字段排序 + 问题入口引导 ---- */

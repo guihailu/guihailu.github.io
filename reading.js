@@ -204,8 +204,28 @@ document.addEventListener('click',function(e){
   var id=(a.getAttribute('href').split('#')[1]||'').split('?')[0];
   if(!id||!/^ghl-[0-9]+$/.test(id)||!GHL_READMAP.hasOwnProperty(id))return;
   if(read.indexOf(id)<0){read.push(id);save();}
+  try{localStorage.setItem('ghl_last',id)}catch(e){}
   a.classList.add('done');refresh();
 });
 window.addEventListener('storage',function(e){if(e.key==='ghl_read'){try{read=JSON.parse(e.newValue||'[]')}catch(err){read=[]}read=read.filter(function(id){return GHL_READMAP.hasOwnProperty(id)});refresh();}});
 refresh();
+})();
+
+/* p61 首页「上次读到」续读条：ghl_last 优先，无则用 ghl_read 末条兜底旧记录；
+   无有效记录保持隐藏、不取数。有记录才取 reading_search.json 查标题与所在页
+   （不把 125 篇标题表塞进 reading.js 胀包）；点链接即跳该篇锚点并自动展开（既有深链行为）。 */
+(function(){var sec=document.getElementById('resume');if(!sec)return;
+var id=null;try{id=localStorage.getItem('ghl_last')}catch(e){}
+if(!id||!GHL_READMAP.hasOwnProperty(id)){var read=[];try{read=JSON.parse(localStorage.getItem('ghl_read')||'[]')}catch(e){}
+ id=null;for(var i=read.length-1;i>=0;i--){if(GHL_READMAP.hasOwnProperty(read[i])){id=read[i];break}}}
+if(!id)return;
+fetch('reading_search.json?v=20261203p61').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(d){
+ var hit=null;for(var i=0;i<d.length;i++){if(d[i].id===id){hit=d[i];break}}
+ if(!hit)return;
+ var link=document.getElementById('resume-link'),ttl=document.getElementById('resume-title');
+ if(!link||!ttl)return;
+ link.setAttribute('href',hit.p+'#'+id);
+ ttl.textContent=hit.t;
+ sec.hidden=false;
+}).catch(function(){});
 })();
