@@ -1,7 +1,7 @@
 {
  "source": "guihailu/muse-backup:handoff/codex/切片链接表.md",
- "source_blob_sha": "38be34306147deb52dc8c85352c42d373c6c4467",
- "checked_at": "2026-11-29",
+ "source_blob_sha": "99586f85b0c69d8eba8c920e9178c316ce6b6ed2",
+ "checked_at": "2026-12-03",
  "cards": [
   {
    "id": "F09",
@@ -314,6 +314,36 @@
    "article_id": "ghl-000105",
    "source_video_url": "https://www.youtube.com/watch?v=mooU3r_zFpQ",
    "published_at": "2026-11-29",
+   "status": "published",
+   "audio_language": "zh",
+   "subtitle_language": "en"
+  },
+  {
+   "id": "F22",
+   "title": "神通求而不得，不求反得",
+   "description": "讲神通求而不得、不求反得——越求神通越得不到，放下执念、不求反倒来了；师父亲证「不求反得」。",
+   "intro": "本段讲述：讲神通求而不得、不求反得——越求神通越得不到，放下执念、不求反倒来了；师父亲证「不求反得」。",
+   "duration_seconds": 61.87,
+   "youtube_url": "https://www.youtube.com/shorts/dqHfRUE0ZG8",
+   "poster": "https://i.ytimg.com/vi/dqHfRUE0ZG8/hqdefault.jpg",
+   "article_id": "ghl-000105",
+   "source_video_url": "https://www.youtube.com/watch?v=mooU3r_zFpQ",
+   "published_at": "2026-12-01",
+   "status": "published",
+   "audio_language": "zh",
+   "subtitle_language": "en"
+  },
+  {
+   "id": "F23",
+   "title": "普通人真正要修的是心性",
+   "description": "讲普通人真正要修的是心性：神通是术、心性是道——天天盯着眉心轮起念、求神通，不如修心性；心性到了，神通自来。",
+   "intro": "本段讲述：讲普通人真正要修的是心性：神通是术、心性是道——天天盯着眉心轮起念、求神通，不如修心性；心性到了，神通自来。",
+   "duration_seconds": 38.27,
+   "youtube_url": "https://www.youtube.com/shorts/Q8BTy8ZUT0A",
+   "poster": "https://i.ytimg.com/vi/Q8BTy8ZUT0A/hqdefault.jpg",
+   "article_id": "ghl-000105",
+   "source_video_url": "https://www.youtube.com/watch?v=mooU3r_zFpQ",
+   "published_at": "2026-12-02",
    "status": "published",
    "audio_language": "zh",
    "subtitle_language": "en"
