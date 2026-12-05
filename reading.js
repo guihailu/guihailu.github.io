@@ -15,8 +15,8 @@ function onScroll(){
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 if(toTop)toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 const themeBtn=document.querySelector('#theme-toggle');
-const MOON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';const SUN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.6M19.4 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';const SEPIA='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="4.2"/><path d="M4 17h16M7 20.5h10"/></svg>';const THEME_ORDER=['light','dark','sepia'];function curTheme(){const c=document.documentElement.classList;return c.contains('dark')?'dark':(c.contains('sepia')?'sepia':'light')}function applyTheme(t){const c=document.documentElement.classList;c.remove('dark','sepia');if(t!=='light')c.add(t);try{localStorage.setItem('ghl_theme',t)}catch(e){}}function paintTheme(){if(themeBtn){const nx=THEME_ORDER[(THEME_ORDER.indexOf(curTheme())+1)%3];themeBtn.innerHTML=nx==='dark'?MOON:(nx==='sepia'?SEPIA:SUN);themeBtn.setAttribute('aria-label',nx==='dark'?'切换晚上模式':(nx==='sepia'?'切换米色模式':'切换白天模式'))}}
-if(themeBtn){try{const st=localStorage.getItem('ghl_theme');if(st==='dark'||st==='sepia')applyTheme(st)}catch(e){}themeBtn.onclick=()=>{applyTheme(THEME_ORDER[(THEME_ORDER.indexOf(curTheme())+1)%3]);paintTheme()};paintTheme()}
+const MOON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';const SUN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.6M19.4 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';const SEPIA='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="4.2"/><path d="M4 17h16M7 20.5h10"/></svg>';const AUTO='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>';const THEME_ORDER=['light','dark','sepia','system'];const _sysDark=(window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null);function _sysTheme(){return (_sysDark&&_sysDark.matches)?'dark':'light'}function savedTheme(){try{const v=localStorage.getItem('ghl_theme');return (v==='light'||v==='dark'||v==='sepia'||v==='system')?v:'system'}catch(e){return 'system'}}function curTheme(){return savedTheme()}function resolveTheme(t){return t==='system'?_sysTheme():t}function applyTheme(t){const c=document.documentElement.classList;const r=resolveTheme(t);c.remove('dark','sepia');if(r!=='light')c.add(r);try{localStorage.setItem('ghl_theme',t)}catch(e){}}function paintTheme(){if(themeBtn){const nx=THEME_ORDER[(THEME_ORDER.indexOf(savedTheme())+1)%4];themeBtn.innerHTML=nx==='dark'?MOON:(nx==='sepia'?SEPIA:(nx==='system'?AUTO:SUN));themeBtn.setAttribute('aria-label',nx==='dark'?'切换晚上模式':(nx==='sepia'?'切换米色模式':(nx==='system'?'切换跟随系统模式':'切换白天模式')))}}
+if(themeBtn){applyTheme(savedTheme());if(_sysDark&&_sysDark.addEventListener){_sysDark.addEventListener('change',()=>{if(savedTheme()==='system')applyTheme('system')})}themeBtn.onclick=()=>{applyTheme(THEME_ORDER[(THEME_ORDER.indexOf(savedTheme())+1)%4]);paintTheme()};paintTheme()}
 const dustBox=document.getElementById('dust');
 if(dustBox){for(let i=0;i<16;i++){const s=document.createElement('span');const sz=3+Math.random()*6;s.style.width=sz+'px';s.style.height=sz+'px';s.style.left=(18+Math.random()*64)+'%';s.style.top=(12+Math.random()*62)+'%';s.style.animationDuration=(9+Math.random()*14)+'s';s.style.animationDelay=(-Math.random()*16)+'s';dustBox.appendChild(s)}}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0.12});
@@ -62,7 +62,7 @@ document.querySelectorAll('[data-vibe]').forEach(ch=>{
   };
 });
 const sForm=document.getElementById('search-form'),sInput=document.getElementById('search-input'),sBox=document.getElementById('search-results');
-function ensureSearch(){if(SEARCH)return Promise.resolve(SEARCH);if(!searchPromise){searchPromise=fetch('reading_search.json?v=20261115p7').then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(d=>{SEARCH=d;return d}).catch(()=>{SEARCH=[];return SEARCH})}return searchPromise}
+function ensureSearch(){if(SEARCH)return Promise.resolve(SEARCH);if(!searchPromise){searchPromise=fetch('reading_search.json?v=20261126p52').then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(d=>{SEARCH=d;return d}).catch(()=>{SEARCH=[];return SEARCH})}return searchPromise}
 function hlText(el,text,q){
   if(!q){el.textContent=text;return;}
   const low=text.toLowerCase();let i=0;
@@ -70,6 +70,36 @@ function hlText(el,text,q){
   if(i<text.length)el.appendChild(document.createTextNode(text.slice(i)));
 }
 const BOARD_NAMES={1:'逆修觉者',2:'灵魂觉者',3:'法界天机',4:'道法自然'};
+/* p47 搜索升级方案 A：断一断（破万法认知引擎）。只许点按钮才调 API，不随打字自动跑。
+   库 pwf-engine.js 懒加载（点按钮才取），PWF.analyze 调已有 Cloudflare Worker，PWF.render 渲染 verdict 卡片。 */
+let pwfPromise=null;
+function loadPWF(){
+  if(window.PWF)return Promise.resolve(window.PWF);
+  if(!pwfPromise){pwfPromise=new Promise((res,rej)=>{const s=document.createElement('script');s.src='pwf-engine.js?v=20261126p52';s.onload=()=>res(window.PWF);s.onerror=()=>rej(new Error('load fail'));document.head.appendChild(s);}).catch(e=>{pwfPromise=null;throw e;});}
+  return pwfPromise;
+}
+function appendAIRow(){
+  const row=document.createElement('div');row.className='ai-row';
+  const btn=document.createElement('button');btn.type='button';btn.className='ai-btn';btn.textContent='断一断';
+  const hint=document.createElement('span');hint.className='ai-hint';hint.textContent='断一断这段话值不值得花时间：该学、能忽略、要警惕还是该扔掉';
+  const priv=document.createElement('span');priv.className='ai-privacy';priv.textContent='点「断一断」会把输入的文字发给 AI 分析，请不要填写电话、姓名等私密信息。';
+  row.append(btn,hint,priv);
+  const out=document.createElement('div');out.className='ai-out';out.hidden=true;
+  btn.onclick=()=>{
+    const text=(sInput.value||'').trim();
+    if(!text)return;
+    btn.disabled=true;btn.textContent='正在断…';out.hidden=true;out.replaceChildren();
+    loadPWF().then(()=>PWF.analyze(text)).then(r=>{
+      if(!document.contains(out))return;
+      out.hidden=false;PWF.render(out,r);
+    }).catch(()=>{
+      if(!document.contains(out))return;
+      const d=document.createElement('div');d.className='ai-err';d.textContent='AI 分析引擎暂时不可用，请稍后再试。';
+      out.replaceChildren(d);out.hidden=false;
+    }).finally(()=>{btn.disabled=false;btn.textContent='断一断';});
+  };
+  sBox.append(row,out);
+}
 function doSearch(rec){
   if(!sBox)return;
   const raw=(sInput.value||'').trim();
@@ -92,13 +122,14 @@ function doSearch(rec){
     mk('相近的词，点一下就搜：',simW);
     mk('大家常搜：',hot);
     const lk=document.createElement('span');lk.className='qsugg-link';const a=document.createElement('a');a.href='all.html';a.textContent='去资料库用全文搜索 →';lk.appendChild(a);sg.appendChild(lk);
-    sBox.appendChild(sg);return;
+    sBox.appendChild(sg);appendAIRow();return;
   }
   if(rec&&hits.length)saveHist(raw);
   const addHit=e=>{const a=document.createElement('a');a.className='hit';a.href=e.p+'#'+e.id;const b=document.createElement('b');hlText(b,e.t,q);const s=document.createElement('span');hlText(s,(e.d?e.d+' · ':'')+e.x,q);a.append(b,s);sBox.appendChild(a)};
-  if(!hits.some(e=>e.b)){hits.forEach(addHit);return;}
+  if(!hits.some(e=>e.b)){hits.forEach(addHit);appendAIRow();return;}
   [1,2,3,4].forEach(bn=>{const g=hits.filter(e=>e.b===bn);if(!g.length)return;const h=document.createElement('div');h.className='hit-group-h';const nm=document.createElement('span');nm.textContent=BOARD_NAMES[bn];const ct=document.createElement('span');ct.className='hit-group-n';ct.textContent=g.length+' 篇';h.append(nm,ct);sBox.appendChild(h);g.forEach(addHit)});
   hits.filter(e=>!e.b).forEach(addHit);
+  appendAIRow();
 }
 const HOTWORDS=['修行','因果','福报','轮回','孩子','菩萨','鬼','投胎','灵魂','事业','父母','去世','财运','婚姻','天眼','超度','阴债','烧纸','风水','祖先','冤亲','改命'];
 const HIST_KEY='ghl_search_hist';
@@ -227,5 +258,25 @@ fetch('reading_search.json?v=20261203p61').then(function(r){if(!r.ok)throw new E
  link.setAttribute('href',hit.p+'#'+id);
  ttl.textContent=hit.t;
  sec.hidden=false;
+}).catch(function(){});
+})();
+
+/* p63 首页「我的收藏」：ghl_fav 为收藏编号数组（内容页收藏钮写入）；
+   无收藏保持隐藏、不取数。有收藏才取 reading_search.json 查标题与所在页。 */
+(function(){var sec=document.getElementById('favs');if(!sec)return;
+var fav=[];try{fav=JSON.parse(localStorage.getItem('ghl_fav')||'[]')}catch(e){}
+fav=fav.filter(function(id){return GHL_READMAP.hasOwnProperty(id)});
+if(!fav.length)return;
+fetch('reading_search.json?v=20261205p63').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(d){
+ var byId={};d.forEach(function(e){byId[e.id]=e});
+ var list=document.getElementById('fav-list');if(!list)return;
+ var n=0;
+ fav.slice().reverse().forEach(function(id){var hit=byId[id];if(!hit)return;
+  var a=document.createElement('a');a.setAttribute('href',hit.p+'#'+id);
+  var tx=document.createElement('span');tx.className='tx';
+  var t=document.createElement('span');t.textContent=hit.t;tx.appendChild(t);
+  var dd=document.createElement('span');dd.className='d';dd.textContent=hit.d||'';
+  a.appendChild(tx);a.appendChild(dd);list.appendChild(a);n++;});
+ if(n)sec.hidden=false;
 }).catch(function(){});
 })();

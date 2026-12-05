@@ -183,6 +183,8 @@ html.fs-xl .entry-body{font-size:19.5px}
 .next-read li span{display:block;margin-top:2px;color:var(--sub);font-size:12.5px;line-height:1.7}
 .next-read-more{font-size:13.5px}
 .next-read-more a{color:var(--gold2);font-weight:600}
+.next-read-ext{font-size:13.5px;margin-top:10px}
+.next-read-ext a{color:var(--gold2)}
 /* ---- 入门先读路线行（p32）：条目末尾路线进度＋下一篇链，贴在接着读之上 ---- */
 .route-next{margin:22px 0 0;padding:13px 20px;border:1px solid var(--line);border-left:3px solid #c9a55f;border-radius:12px;background:var(--card);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
 .route-next-label{color:var(--gold2);font-size:13px;letter-spacing:2px;font-weight:600;white-space:nowrap}
@@ -232,6 +234,14 @@ html.dark .cat-year-btn.on{background:#243843;color:#f0d48a}
 .cat-copy{border:1px solid var(--line);background:transparent;color:var(--gold2);border-radius:999px;padding:4px 9px;font-size:12px;font-weight:600;cursor:pointer}
 .cat-copy:hover{border-color:var(--gold)}
 .cat-empty{padding:26px 0;color:var(--sub);font-size:14px}
+/* p63 收藏/稍后读：篇内收藏钮与资料库只看收藏 */
+.fav-btn{border:1px solid var(--line);background:transparent;color:var(--gold2);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;margin:2px 0 14px}
+.fav-btn:hover{border-color:var(--gold)}
+.fav-btn.on{background:#f3e5bd;border-color:#c9a55f;color:#7c5c13}
+html.dark .fav-btn.on{background:#243843;color:#f0d48a}
+.cat-fav-btn{border:1px solid var(--line);background:var(--chip);color:var(--gold2);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:600;cursor:pointer}
+.cat-fav-btn.on{background:#f3e5bd;border-color:#c9a55f;color:#7c5c13}
+html.dark .cat-fav-btn.on{background:#243843;color:#f0d48a}
 .cat-empty[hidden]{display:none}
 /* ---- 第一次来 / 新人 ---- */
 .intro{max-width:720px;margin:0 auto;padding:56px 24px 10px;text-align:center;color:var(--sub);font-size:15px;line-height:2.05}
