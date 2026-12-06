@@ -1,13 +1,13 @@
 {
   "generated": "be686419b086",
-  "count": 125,
+  "count": 126,
   "shared": "search_shared.json",
   "shards": [
     {
       "file": "search_index_2026.json",
       "page": "2026.html",
-      "count": 13,
-      "bytes": 403482
+      "count": 14,
+      "bytes": 421293
     },
     {
       "file": "search_index_2026_2.json",
