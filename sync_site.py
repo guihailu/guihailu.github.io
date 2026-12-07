@@ -93,8 +93,8 @@ env["PYTHONIOENCODING"] = "utf-8"
 # 0) 先对齐 origin/main（只快进；拉取失败即以非零码退出，不构建、不提交、不推送）
 run(["git", "pull", "--ff-only"], env=env)
 
-# 1) 导出 Lark 文档（10 月：--profile qinglai 经新号清籁读取；主号 API 额度冻结）
-run(["lark-cli", "--profile", "qinglai", "drive", "+export", "--url", DOC_URL,
+# 1) 导出 Lark 文档（2026-12-07：qinglai profile 已缺失，切回主号 cli_aaa84e58c578de15）
+run(["lark-cli", "--profile", "cli_aaa84e58c578de15", "drive", "+export", "--url", DOC_URL,
      "--file-extension", "markdown", "--file-name", "guihailu.md", "--overwrite"], env=env)
 # 2) 构建
 run([sys.executable, "build_site.py"], env=env)
