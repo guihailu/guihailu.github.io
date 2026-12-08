@@ -141,6 +141,13 @@ main.content{min-width:0;max-width:760px;width:100%;justify-self:center}
 html.fs-s .entry-body{font-size:15px}
 html.fs-l .entry-body{font-size:18px}
 html.fs-xl .entry-body{font-size:19.5px}
+html.lh-loose .entry-body{line-height:2.35}
+.lhbtn{border:1px solid var(--line);background:var(--chip);color:var(--gold2);border-radius:999px;padding:7px 10px;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2;margin-left:8px;flex:none}
+.lhbtn[aria-pressed="true"]{background:rgba(201,165,95,.28)}
+#ghl-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:9998;pointer-events:none}
+.entry-body img{cursor:zoom-in}
+.ghl-lightbox{position:fixed;inset:0;background:rgba(8,10,14,.9);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.ghl-lightbox img{max-width:96vw;max-height:92vh;width:auto;height:auto;border-radius:8px}
 .entry-body p{margin:0 0 1.1em}
 .evideo{margin:6px 0 20px}
 .evideo-play{position:relative;display:block;width:100%;max-width:560px;aspect-ratio:4/3;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0a141f;cursor:pointer}
@@ -419,13 +426,14 @@ html:not(.dark) .navbtn{background:rgba(255,250,240,.92);color:var(--gold2)}
 @media(max-width:680px){
   .sitebar{padding:8px 12px;flex-wrap:wrap;row-gap:7px}
   .sitebar .brand{width:112px}
-  .sitebar nav{gap:2px;width:100%;justify-content:space-between;order:2}
+  .sitebar nav{gap:2px;width:100%;justify-content:flex-start;flex-wrap:wrap;order:2}
   .sitebar nav a{padding:5px 5px;min-width:0}
   .sitebar .navimg{height:17px;max-width:100%}
   .sitebar .read-chip{display:none}
   .entry{scroll-margin-top:128px}
   .lanchor{scroll-margin-top:128px}
   .fsgrp{margin-left:4px}
+  .lhbtn{padding:6px 7px;font-size:12px;margin-left:4px}
   .fsgrp button{padding:6px 8px;font-size:12px}
   #printbtn{padding:6px 10px;font-size:12px;margin-left:4px}
   #fsbtn{padding:6px 10px;font-size:12px;margin-left:4px}
