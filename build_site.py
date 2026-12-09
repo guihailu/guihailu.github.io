@@ -3039,6 +3039,27 @@ btn.classList.add('active');
 render();
 });
 })();
+/* p70 年份页「展开全部 / 收起全部」：本页篇目多于 1 篇时在正文顶部注入控制条；
+   分帧开合（每帧 8 篇）避免长页卡死；收起时滚回控制条位置。 */
+(function(){var entries=[].slice.call(document.querySelectorAll('main.content details.entry'));
+if(entries.length<2)return;
+var bar=document.createElement('div');bar.className='expand-bar';
+bar.innerHTML='<button type="button" id="expand-all">展开全部</button><button type="button" id="collapse-all">收起全部</button><span class="expand-count"></span>';
+var main=document.querySelector('main.content');
+main.insertBefore(bar,main.firstChild);
+var count=bar.querySelector('.expand-count');
+function refresh(){var open=entries.filter(function(e){return e.open}).length;
+ count.textContent='已展开 '+open+' / '+entries.length+' 篇';}
+function setAll(open){var i=0;
+ (function step(){var end=Math.min(i+8,entries.length);
+  for(;i<end;i++)entries[i].open=open;
+  refresh();
+  if(i<entries.length)requestAnimationFrame(step);})();}
+bar.querySelector('#expand-all').addEventListener('click',function(){setAll(true);});
+bar.querySelector('#collapse-all').addEventListener('click',function(){setAll(false);
+ bar.scrollIntoView({block:'start'});});
+entries.forEach(function(e){e.addEventListener('toggle',refresh);});
+refresh();})();
 '''
 # p37：内容线已读总数用库内编号表过滤（构建期写死，与阅读线同源）
 js = js.replace("_READIDS_PLACEHOLDER_", json.dumps(sorted(e['id'] for e in _entries)), 1)

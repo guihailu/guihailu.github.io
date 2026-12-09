@@ -294,3 +294,35 @@ link.addEventListener('click',function(ev){ev.preventDefault();
  try{localStorage.setItem('ghl_last',id)}catch(e){}
  window.location.href=GHL_PAGES[id]+'#'+id;
 });})();
+
+/* p70 首页「最近看过」：ghl_read 末尾 5 篇（最近在前）；无记录保持隐藏、不取数。
+   点站内篇目链接时把该篇移到 ghl_read 末尾并记 ghl_last，使顺序即最近顺序。 */
+(function(){var sec=document.getElementById('recent');
+document.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('a[href*="#ghl-"]'):null;if(!a)return;
+  var id=(a.getAttribute('href').split('#')[1]||'').split('?')[0];
+  if(!id||!/^ghl-[0-9]+$/.test(id))return;
+  try{var read=JSON.parse(localStorage.getItem('ghl_read')||'[]');
+  read=read.filter(function(x){return x!==id});read.push(id);
+  localStorage.setItem('ghl_read',JSON.stringify(read));
+  localStorage.setItem('ghl_last',id);}catch(err){}
+});
+if(!sec)return;
+var read=[];try{read=JSON.parse(localStorage.getItem('ghl_read')||'[]')}catch(e){}
+var seen={},ids=[];
+for(var i=read.length-1;i>=0&&ids.length<5;i--){var id=read[i];
+  if(seen[id]||!(typeof GHL_PAGES!=='undefined'&&GHL_PAGES.hasOwnProperty(id)))continue;seen[id]=1;ids.push(id);}
+if(!ids.length)return;
+fetch('reading_search.json?v=20261209p70').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(d){
+ var byId={};d.forEach(function(e){byId[e.id]=e});
+ var list=document.getElementById('recent-list');if(!list)return;
+ var n=0;
+ ids.forEach(function(id){var hit=byId[id];if(!hit)return;
+  var a=document.createElement('a');a.setAttribute('href',hit.p+'#'+id);
+  var tx=document.createElement('span');tx.className='tx';
+  var t=document.createElement('span');t.textContent=hit.t;tx.appendChild(t);
+  var dd=document.createElement('span');dd.className='d';dd.textContent=hit.d||'';
+  a.appendChild(tx);a.appendChild(dd);list.appendChild(a);n++;});
+ if(n)sec.hidden=false;
+}).catch(function(){});
+})();
