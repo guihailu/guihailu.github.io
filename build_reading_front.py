@@ -209,7 +209,7 @@ HERO_IMG=datauri('hero-fajie.webp','image/webp')
 SEAL_IMG=datauri('seal.png','image/png')
 SEAL_WIDE_IMG=datauri('seal-wide.png','image/png')
 FAVICON=datauri('favicon.png','image/png')
-SITEDESC=f'志远行空讲课内容的整理站：{len(entries)} 篇讲课整理分成四部——逆修觉者、灵魂觉者、法界天机、道法自然，每部都有故事案例、讲课原声和小动画。'
+SITEDESC='志远行空讲课内容的整理站：121 篇讲课整理分成四部——逆修觉者、灵魂觉者、法界天机、道法自然，每部都有故事案例、讲课原声和小动画。'
 TITLE_GUIHAI=datauri('title-guihai.webp','image/webp')
 TITLE_SUB=datauri('title-brandsub.webp','image/webp')
 TITLE_ZHE=datauri('title-zhe.webp','image/webp')
@@ -835,8 +835,11 @@ document.querySelectorAll('[data-vibe]').forEach(ch=>{
     if(vibeStage){const old=vibeStage.querySelector('button');if(old){old.dataset.video=ch.dataset.vibe;old.setAttribute('aria-label','播放：'+ch.dataset.t);const img=old.querySelector('img');if(img){img.removeAttribute('data-fb');img.src='https://i.ytimg.com/vi/'+ch.dataset.vibe+'/hqdefault.jpg'}}else{playInto(vibeStage,ch.dataset.vibe,ch.dataset.t)}}
   };
 });
+/* p75 加载瘦身（清单⑤）：reading_search.json 全站只取一次——搜索/续读/收藏/最近看过共用同一 Promise 与同一版本号，此前四个不同 ?v= 各抓一份 106KB。 */
+var __ghlSearchPromise=null;
+function __ghlSearchData(){if(!__ghlSearchPromise){__ghlSearchPromise=fetch('reading_search.json?v=20261210p75').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).catch(function(e){__ghlSearchPromise=null;throw e})}return __ghlSearchPromise}
 const sForm=document.getElementById('search-form'),sInput=document.getElementById('search-input'),sBox=document.getElementById('search-results');
-function ensureSearch(){if(SEARCH)return Promise.resolve(SEARCH);if(!searchPromise){searchPromise=fetch('reading_search.json?v=20261115p7').then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(d=>{SEARCH=d;return d}).catch(()=>{SEARCH=[];return SEARCH})}return searchPromise}
+function ensureSearch(){if(SEARCH)return Promise.resolve(SEARCH);if(!searchPromise){searchPromise=__ghlSearchData().then(d=>{SEARCH=d;return d}).catch(()=>{SEARCH=[];return SEARCH})}return searchPromise}
 function hlText(el,text,q){
   if(!q){el.textContent=text;return;}
   const low=text.toLowerCase();let i=0;
@@ -1003,7 +1006,7 @@ var seen={},ids=[];
 for(var i=read.length-1;i>=0&&ids.length<5;i--){var id=read[i];
   if(seen[id]||!(typeof GHL_PAGES!=='undefined'&&GHL_PAGES.hasOwnProperty(id)))continue;seen[id]=1;ids.push(id);}
 if(!ids.length)return;
-fetch('reading_search.json?v=20261209p70').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(d){
+__ghlSearchData().then(function(d){
  var byId={};d.forEach(function(e){byId[e.id]=e});
  var list=document.getElementById('recent-list');if(!list)return;
  var n=0;
