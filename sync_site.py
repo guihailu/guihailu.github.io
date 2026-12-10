@@ -90,8 +90,18 @@ env.setdefault("HTTP_PROXY", "")
 env["LARKSUITE_CLI_NO_UPDATE_NOTIFIER"] = "1"
 env["PYTHONIOENCODING"] = "utf-8"
 
-# 0) 先对齐 origin/main（只快进；拉取失败即以非零码退出，不构建、不提交、不推送）
-run(["git", "pull", "--ff-only"], env=env)
+# 0) 先对齐 origin/main（只快进；网络抖动时若 HEAD 已等于 origin/main 则继续）
+try:
+    run(["git", "-c", "http.version=HTTP/1.1", "pull", "--ff-only"], env=env)
+except SystemExit:
+    _head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=HERE,
+                           capture_output=True, text=True, encoding="utf-8").stdout.strip()
+    _remote = subprocess.run(["git", "rev-parse", "origin/main"], cwd=HERE,
+                             capture_output=True, text=True, encoding="utf-8").stdout.strip()
+    if _head and _head == _remote:
+        print(f"WARN git pull failed; HEAD == origin/main ({_head[:10]}), continue")
+    else:
+        raise
 
 # 1) 导出 Lark 文档（2026-12-07：qinglai profile 已缺失，切回主号 cli_aaa84e58c578de15）
 run(["lark-cli", "--profile", "cli_aaa84e58c578de15", "drive", "+export", "--url", DOC_URL,
@@ -120,7 +130,7 @@ run(["git", "add", "-A", "--", *_page_files,
 r = subprocess.run(["git", "commit", "-m", "站点同步：归海录更新"],
                    cwd=HERE, capture_output=True, text=True, encoding="utf-8", errors="replace")
 if r.returncode == 0:
-    run(["git", "push"])
+    run(["git", "-c", "http.version=HTTP/1.1", "push"])
     print("SYNC PUSHED")
     sys.exit(0)
 elif ("nothing to commit" in (r.stdout + r.stderr)

@@ -1,25 +1,25 @@
 {
-  "generated": "be686419b086",
-  "count": 126,
+  "generated": "ef13577efb41",
+  "count": 127,
   "shared": "search_shared.json",
   "shards": [
     {
       "file": "search_index_2026.json",
       "page": "2026.html",
       "count": 14,
-      "bytes": 421293
+      "bytes": 418448
     },
     {
       "file": "search_index_2026_2.json",
       "page": "2026.html",
-      "count": 34,
-      "bytes": 418805
+      "count": 32,
+      "bytes": 404320
     },
     {
       "file": "search_index_2026_3.json",
       "page": "2026.html",
-      "count": 4,
-      "bytes": 11649
+      "count": 7,
+      "bytes": 50001
     },
     {
       "file": "search_index_2025.json",
