@@ -533,6 +533,26 @@ css += '''
   nav a .navimg{height:24px;width:auto;max-width:none}
 }
 '''
+css += '''
+/* p77 手机端：导航单行不叠标题、hero避让顶栏、底部不截、顶栏隐藏时日夜钮同步隐藏 */
+#theme-toggle{padding:0;transition:transform .38s ease,opacity .38s ease}
+#theme-toggle svg{margin:auto;flex:none}
+header.hidden + #theme-toggle{transform:translateY(-90px);opacity:0;pointer-events:none}
+@media(max-width:820px){
+  header{padding:10px 12px;row-gap:2px}
+  .brand{width:112px}
+  nav{flex-wrap:nowrap;justify-content:space-between;gap:2px;margin-top:0}
+  nav a{padding:4px 3px;flex:none}
+  nav a .navimg{height:20px;width:auto;max-width:none}
+  #theme-toggle{top:12px;right:12px}
+  .hero .inner{padding:150px 16px 64px}
+  .hero h1 img{height:88px}
+  .hero-seal{top:150px;width:52px}
+  .hero .sub{padding:22px 16px 18px}
+  .scrollcue{margin-top:28px}
+  .hero .bg,.hero .rays,.hero .dust,.hero::before{-webkit-mask-image:linear-gradient(180deg,#000 90%,transparent 99.5%);mask-image:linear-gradient(180deg,#000 90%,transparent 99.5%)}
+}
+'''
 (out/'reading.css').write_text(css,encoding='utf-8')
 def article_href(article_id):
  e=entries.get(article_id)
@@ -563,7 +583,7 @@ def shell(title,body,home=False,sutra=None):
  f'<meta property="og:type" content="website"><meta property="og:site_name" content="归海录"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{SITEDESC}">'
  +seo+
  '<script>try{var t=localStorage.getItem(\'ghl_theme\');if(t===\'dark\')document.documentElement.classList.add(\'dark\');else if(t===\'sepia\')document.documentElement.classList.add(\'sepia\');else if(!t&&window.matchMedia(\'(prefers-color-scheme: dark)\').matches)document.documentElement.classList.add(\'dark\')}catch(e){}</script>'
- '<link rel="stylesheet" href="reading.css?v=20261210p76">'+analytics_head()+'</head><body>'
+ '<link rel="stylesheet" href="reading.css?v=20261210p77">'+analytics_head()+'</head><body>'
  +(sutra_bg(sutra) if sutra else '')+
  f'<header><a class="brand" href="index.html" aria-label="归海录 首页"><img class="bimg1" src="{TITLE_GUIHAI}" alt="归海录">'
  f'<img class="bimg2" src="{TITLE_SUB}" alt="志远行空·讲课整理">'+('' if home else '<span class="overseas-mark">海外发布</span>')+'</a>'
@@ -849,7 +869,7 @@ document.querySelectorAll('[data-vibe]').forEach(ch=>{
 });
 /* p75 加载瘦身（清单⑤）：reading_search.json 全站只取一次——搜索/续读/收藏/最近看过共用同一 Promise 与同一版本号，此前四个不同 ?v= 各抓一份 106KB。 */
 var __ghlSearchPromise=null;
-function __ghlSearchData(){if(!__ghlSearchPromise){__ghlSearchPromise=fetch('reading_search.json?v=20261210p75').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).catch(function(e){__ghlSearchPromise=null;throw e})}return __ghlSearchPromise}
+function __ghlSearchData(){if(!__ghlSearchPromise){__ghlSearchPromise=fetch('reading_search.json?v=20261210p77').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).catch(function(e){__ghlSearchPromise=null;throw e})}return __ghlSearchPromise}
 const sForm=document.getElementById('search-form'),sInput=document.getElementById('search-input'),sBox=document.getElementById('search-results');
 function ensureSearch(){if(SEARCH)return Promise.resolve(SEARCH);if(!searchPromise){searchPromise=__ghlSearchData().then(d=>{SEARCH=d;return d}).catch(()=>{SEARCH=[];return SEARCH})}return searchPromise}
 function hlText(el,text,q){

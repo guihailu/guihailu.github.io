@@ -3151,6 +3151,42 @@ css += '''
 }
 '''
 # p37：内容线已读总数用库内编号表过滤（构建期写死，与阅读线同源）
+css += '''
+/* p77 手机端：导航单行、日夜图标居中、卡标题换行不截、顶栏下滑隐藏 */
+.sitebar{transition:transform .38s ease,opacity .38s ease}
+.sitebar.bar-hidden{transform:translateY(-110%);opacity:0;pointer-events:none}
+#toggle{padding:0}
+#toggle svg{margin:auto;flex:none}
+@media(max-width:680px){
+  .sitebar nav{flex-wrap:nowrap;justify-content:space-between;gap:2px}
+  .sitebar nav a{padding:4px 3px;flex:none}
+  .sitebar .navimg{height:20px;width:auto;max-width:none}
+  .entry>summary h2{font-size:18.5px;word-break:normal;overflow-wrap:break-word}
+  .entry>summary h2 .t-main,.entry>summary h2 .t-meta{word-break:normal;overflow-wrap:break-word}
+  .entry{scroll-margin-top:200px}
+  .lanchor{scroll-margin-top:200px}
+}
+'''
+js += '''
+/* p77 顶栏下滑自动隐藏、上滑/回顶出现 */
+(function(){var bar=document.querySelector('.sitebar');if(!bar)return;var lastY=window.scrollY;
+window.addEventListener('scroll',function(){var y=window.scrollY;
+if(y>140&&y>lastY+4)bar.classList.add('bar-hidden');
+else if(y<lastY-4||y<=140)bar.classList.remove('bar-hidden');
+lastY=y;},{passive:true});})();
+'''
+css += '''
+@media(max-width:680px){
+  .sitebar{justify-content:flex-start}
+  .sitebar .fsgrp,.sitebar .lhbtn,.sitebar #toggle,.sitebar #printbtn{order:3}
+  .sitebar .fsgrp{margin-left:0}
+}
+'''
+css += '''
+@media(max-width:680px){
+  .sitebar nav{flex-wrap:wrap;justify-content:flex-start;row-gap:6px}
+}
+'''
 js = js.replace("_READIDS_PLACEHOLDER_", json.dumps(sorted(e['id'] for e in _entries)), 1)
 (HERE / "main.v5.js").write_text(js, encoding="utf-8", newline="\n")
 

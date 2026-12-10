@@ -574,3 +574,28 @@ html.dark .tts-buddha{background-image:url("data:image/png;base64,iVBORw0KGgoAAA
 @media(max-width:680px){.tts-transport{gap:8px}.tts-skip{padding:.35em .6em}}
 .simple-player{padding:14px 16px 12px}
 .simple-player .tts-kicker{margin-bottom:10px}
+
+/* p77 手机端：导航单行、日夜图标居中、卡标题换行不截、顶栏下滑隐藏 */
+.sitebar{transition:transform .38s ease,opacity .38s ease}
+.sitebar.bar-hidden{transform:translateY(-110%);opacity:0;pointer-events:none}
+#toggle{padding:0}
+#toggle svg{margin:auto;flex:none}
+@media(max-width:680px){
+  .sitebar nav{flex-wrap:nowrap;justify-content:space-between;gap:2px}
+  .sitebar nav a{padding:4px 3px;flex:none}
+  .sitebar .navimg{height:20px;width:auto;max-width:none}
+  .entry>summary h2{font-size:18.5px;word-break:normal;overflow-wrap:break-word}
+  .entry>summary h2 .t-main,.entry>summary h2 .t-meta{word-break:normal;overflow-wrap:break-word}
+  .entry{scroll-margin-top:200px}
+  .lanchor{scroll-margin-top:200px}
+}
+
+@media(max-width:680px){
+  .sitebar{justify-content:flex-start}
+  .sitebar .fsgrp,.sitebar .lhbtn,.sitebar #toggle,.sitebar #printbtn{order:3}
+  .sitebar .fsgrp{margin-left:0}
+}
+
+@media(max-width:680px){
+  .sitebar nav{flex-wrap:wrap;justify-content:flex-start;row-gap:6px}
+}

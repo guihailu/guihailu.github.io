@@ -498,3 +498,10 @@ document.querySelectorAll('.tts-player').forEach(function(root){
 });
 })();
 
+
+/* p77 顶栏下滑自动隐藏、上滑/回顶出现 */
+(function(){var bar=document.querySelector('.sitebar');if(!bar)return;var lastY=window.scrollY;
+window.addEventListener('scroll',function(){var y=window.scrollY;
+if(y>140&&y>lastY+4)bar.classList.add('bar-hidden');
+else if(y<lastY-4||y<=140)bar.classList.remove('bar-hidden');
+lastY=y;},{passive:true});})();
