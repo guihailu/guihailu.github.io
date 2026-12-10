@@ -599,3 +599,40 @@ html.dark .tts-buddha{background-image:url("data:image/png;base64,iVBORw0KGgoAAA
 @media(max-width:680px){
   .sitebar nav{flex-wrap:wrap;justify-content:flex-start;row-gap:6px}
 }
+
+/* p78 紧凑播放器（对标播客类单行紧凑条：去淡影行、徽标缩小、控件36px、倍速/双声32px） */
+.tts-player{padding:10px 12px;border-radius:12px;margin-bottom:12px}
+.tts-topword{display:none}
+.tts-emblem{padding:0}
+.tts-buddha{width:20px;height:26px}
+.tts-kicker{font-size:11px;margin-bottom:6px}
+.tts-transport{gap:8px;margin-bottom:6px}
+.tts-play{width:36px;height:36px}
+.tts-play svg{width:16px;height:16px}
+.tts-skip{font-size:.85em;padding:.25em .55em}
+.tts-progress{height:22px}
+.tts-time{font-size:12px}
+.tts-row{gap:6px;margin-bottom:0}
+.tts-label{font-size:13px;min-width:0}
+.tts-voice-btn{font-size:13px;min-height:32px;min-width:56px;padding:6px 12px}
+.tts-speed{font-size:13px;min-height:32px;padding:6px 10px}
+.tts-now{font-size:12px;margin-top:4px}
+.simple-player{padding:10px 12px}
+.simple-player .tts-kicker{margin-bottom:6px}
+@media(max-width:680px){
+  .tts-player{padding:10px 10px}
+  .tts-voice-btn{min-width:52px;padding:6px 10px}
+  .tts-speed{padding:6px 8px}
+}
+
+/* p78b 播放器排版：进度条独占一行、倍速单行、去冗余标签/当前行 */
+.tts-transport{flex-wrap:wrap}
+.tts-progress{order:5;flex:1 1 100%}
+.tts-time{margin-left:auto}
+.tts-label{display:none}
+.tts-now{display:none}
+@media(max-width:680px){
+  .tts-speed{font-size:12px;padding:5px 7px;min-height:30px}
+  .tts-voice-btn{font-size:12px;min-height:30px;min-width:48px;padding:5px 8px}
+  .tts-row{gap:5px}
+}
