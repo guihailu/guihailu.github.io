@@ -783,6 +783,14 @@ _TTS_LOTUS_SVG = ('<svg viewBox="0 0 48 30" fill="none" stroke="currentColor" st
     '</svg>')
 
 def _tts_player_html(sid):
+    _has_male = (HERE / 'audio' / f'{sid}_male.mp3').is_file()
+    _voice_row = (
+        '<div class="tts-row"><span class="tts-label">声音</span>'
+        '<div class="tts-voice" data-active="female"><div class="tts-slider"></div>'
+        '<button class="tts-voice-btn active" data-voice="female" type="button">女声</button>'
+        '<button class="tts-voice-btn" data-voice="male" type="button">男声</button>'
+        '</div></div>') if _has_male else ''
+    _voice_now = '<span class="tts-now-voice">女声</span> · ' if _has_male else ''
     return (
         f'<div class="tts-player" data-female="audio/{sid}_female.mp3" data-male="audio/{sid}_male.mp3">'
         '<div class="tts-topword" aria-hidden="true">歸海錄</div>'
@@ -798,11 +806,7 @@ def _tts_player_html(sid):
         '<span class="tts-time"><span class="tts-cur">0:00</span> / <span class="tts-dur">--:--</span></span>'
         '</div>'
         '<div class="tts-emblem"><div class="tts-buddha" aria-hidden="true"></div></div>'
-        '<div class="tts-row"><span class="tts-label">声音</span>'
-        '<div class="tts-voice" data-active="female"><div class="tts-slider"></div>'
-        '<button class="tts-voice-btn active" data-voice="female" type="button">女声</button>'
-        '<button class="tts-voice-btn" data-voice="male" type="button">男声</button>'
-        '</div></div>'
+        + _voice_row +
         '<div class="tts-row"><span class="tts-label">倍速</span>'
         '<button class="tts-speed" data-rate="0.75" type="button">0.75×</button>'
         '<button class="tts-speed" data-rate="1" type="button">1×</button>'
@@ -810,7 +814,7 @@ def _tts_player_html(sid):
         '<button class="tts-speed" data-rate="1.5" type="button">1.5×</button>'
         '<button class="tts-speed" data-rate="2" type="button">2×</button>'
         '</div>'
-        '<div class="tts-now">当前：<span class="tts-now-voice">女声</span> · <span class="tts-now-rate">1.25×</span></div>'
+        f'<div class="tts-now">当前：{_voice_now}<span class="tts-now-rate">1.25×</span></div>'
         f'<audio preload="metadata" src="audio/{sid}_female.mp3"></audio>'
         '</div>')
 
@@ -2620,6 +2624,132 @@ document.querySelectorAll('.ft-chip').forEach(function(b){b.addEventListener('cl
 /* 10-22 P0：移动端浮动按钮滚动后才出现，避免遮挡卡片摘要 */
 (function(){var ns=document.querySelector('.navstack');if(!ns)return;function v(){ns.classList.toggle('show',window.scrollY>600);}window.addEventListener('scroll',v,{passive:true});v();})();
 
+
+(function(){
+document.querySelectorAll('.tts-player').forEach(function(root){
+var audio=root.querySelector('audio');
+var playBtn=root.querySelector('.tts-play');
+var progress=root.querySelector('.tts-progress');
+var trackwrap=root.querySelector('.tts-trackwrap');
+var fill=root.querySelector('.tts-fill');
+var thumb=root.querySelector('.tts-thumb');
+var curEl=root.querySelector('.tts-cur');
+var durEl=root.querySelector('.tts-dur');
+var voiceBtns=root.querySelectorAll('.tts-voice-btn');
+var voiceBox=root.querySelector('.tts-voice');
+var speedBtns=root.querySelectorAll('.tts-speed');
+var nowVoice=root.querySelector('.tts-now-voice');
+var nowRate=root.querySelector('.tts-now-rate');
+var sources={female:root.getAttribute('data-female'),male:root.getAttribute('data-male')};
+var labels={female:'女声',male:'男声'};
+var rate=1.25;
+audio.playbackRate=rate;
+function fmt(s){if(!isFinite(s))return '--:--';s=Math.max(0,Math.floor(s));var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r;}
+function render(){
+durEl.textContent=fmt(audio.duration);
+var ratio=(isFinite(audio.duration)&&audio.duration>0)?(audio.currentTime/audio.duration):0;
+fill.style.width=(ratio*100)+'%';
+thumb.style.left=(ratio*100)+'%';
+curEl.textContent=fmt(audio.currentTime);
+progress.setAttribute('aria-valuenow',Math.round(ratio*100));
+}
+function tryPlay(){var p=audio.play();if(p&&p.catch){p.catch(function(){});}}
+audio.addEventListener('loadedmetadata',render);
+audio.addEventListener('timeupdate',render);
+audio.addEventListener('ended',function(){root.classList.remove('is-playing');});
+playBtn.addEventListener('click',function(){
+if(audio.paused){tryPlay();root.classList.add('is-playing');}
+else{audio.pause();root.classList.remove('is-playing');}
+});
+function seekFromEvent(e){
+var rect=trackwrap.getBoundingClientRect();
+var ratio=(e.clientX-rect.left)/rect.width;
+ratio=Math.max(0,Math.min(1,ratio));
+if(isFinite(audio.duration)){audio.currentTime=ratio*audio.duration;}
+render();
+}
+progress.addEventListener('pointerdown',function(e){
+progress.setPointerCapture(e.pointerId);
+seekFromEvent(e);
+function move(ev){seekFromEvent(ev);}
+function up(){progress.removeEventListener('pointermove',move);progress.removeEventListener('pointerup',up);progress.removeEventListener('pointercancel',up);}
+progress.addEventListener('pointermove',move);
+progress.addEventListener('pointerup',up);
+progress.addEventListener('pointercancel',up);
+});
+progress.addEventListener('keydown',function(e){
+if(!isFinite(audio.duration))return;
+if(e.key==='ArrowRight'){audio.currentTime=Math.min(audio.duration,audio.currentTime+5);e.preventDefault();}
+if(e.key==='ArrowLeft'){audio.currentTime=Math.max(0,audio.currentTime-5);e.preventDefault();}
+});
+voiceBtns.forEach(function(btn){
+btn.addEventListener('click',function(){
+var v=btn.getAttribute('data-voice');
+var wasPlaying=!audio.paused;
+audio.src=sources[v];
+audio.playbackRate=rate;
+audio.load();
+if(wasPlaying){tryPlay();}
+nowVoice.textContent=labels[v];
+voiceBox.setAttribute('data-active',v);
+voiceBtns.forEach(function(b){b.classList.remove('active');});
+btn.classList.add('active');
+render();
+});
+});
+speedBtns.forEach(function(btn){
+btn.addEventListener('click',function(){
+rate=parseFloat(btn.getAttribute('data-rate'));
+audio.playbackRate=rate;
+nowRate.textContent=btn.textContent;
+speedBtns.forEach(function(b){b.classList.remove('active');});
+btn.classList.add('active');
+});
+});
+render();
+});
+})();
+/* p70 年份页「展开全部 / 收起全部」：本页篇目多于 1 篇时在正文顶部注入控制条；
+   分帧开合（每帧 8 篇）避免长页卡死；收起时滚回控制条位置。 */
+(function(){var entries=[].slice.call(document.querySelectorAll('main.content details.entry'));
+if(entries.length<2)return;
+var bar=document.createElement('div');bar.className='expand-bar';
+bar.innerHTML='<button type="button" id="expand-all">展开全部</button><button type="button" id="collapse-all">收起全部</button><span class="expand-count"></span>';
+var main=document.querySelector('main.content');
+main.insertBefore(bar,main.firstChild);
+var count=bar.querySelector('.expand-count');
+function refresh(){var open=entries.filter(function(e){return e.open}).length;
+ count.textContent='已展开 '+open+' / '+entries.length+' 篇';}
+function setAll(open){var i=0;
+ (function step(){var end=Math.min(i+8,entries.length);
+  for(;i<end;i++)entries[i].open=open;
+  refresh();
+  if(i<entries.length)requestAnimationFrame(step);})();}
+bar.querySelector('#expand-all').addEventListener('click',function(){setAll(true);});
+bar.querySelector('#collapse-all').addEventListener('click',function(){setAll(false);
+ bar.scrollIntoView({block:'start'});});
+entries.forEach(function(e){e.addEventListener('toggle',refresh);});
+refresh();})();
+
+/* p71 原视频链接+音频批量挂站（用户 2026-12-10 令）：91篇high+巴菲特挂油管原视频与R2原音，
+   18篇无视频挂TTS女声（R2），ghl-000010保留原播放器，15篇low不挂。 */
+(function(){var R2='https://pub-b829187d2f4144bf9b42b746b99805b6.r2.dev/';var M={"ghl-000001":["MYvtQoh1RwU","o"],"ghl-000002":["0V8OzZVaX_c","o"],"ghl-000003":["oodtyxwu8Go","o"],"ghl-000004":["j-e46RH8LGk","o"],"ghl-000005":["gLwxKXvXQws","o"],"ghl-000006":["xHdYJWUKCw8","o"],"ghl-000007":["Qd9ul3e5-os","o"],"ghl-000008":["Ao-W1XvKz1c","o"],"ghl-000009":["_dKa5E6qq0Q","o"],"ghl-000011":["gFXCnoNw6BA","o"],"ghl-000012":["","t"],"ghl-000013":["xvRbE16qPY8","o"],"ghl-000014":["FtAhiJdn9TQ","o"],"ghl-000015":["t7FUyb43x_M","o"],"ghl-000016":["","t"],"ghl-000017":["e20PrGr1pgk","o"],"ghl-000018":["KwmuMHqPjn8","o"],"ghl-000019":["H3nK8JGzL9M","o"],"ghl-000020":["iXIYN3CbFlM","o"],"ghl-000021":["diXg7WX2K3o","o"],"ghl-000022":["","t"],"ghl-000024":["","t"],"ghl-000025":["","t"],"ghl-000026":["","t"],"ghl-000027":["qgRiZrp1VQM","o"],"ghl-000028":["kvfj6CElqlU","o"],"ghl-000029":["ucmQoIkw4rE","o"],"ghl-000030":["PNAEQyRmvJs","o"],"ghl-000031":["MyWzroX5jN4","o"],"ghl-000032":["XzNdn3wjAM0","o"],"ghl-000033":["AdbCVWVqGD4","o"],"ghl-000034":["ZBOxZFOXOAQ","o"],"ghl-000035":["R917BzrEeNQ","o"],"ghl-000037":["BSzOnhRT8u4","o"],"ghl-000038":["xgSOBLgX2LI","o"],"ghl-000044":["wk7XhVi43hA","o"],"ghl-000045":["UvKZxKs8vbg","o"],"ghl-000046":["RPyT1WYxhX8","o"],"ghl-000047":["","t"],"ghl-000048":["","t"],"ghl-000049":["","t"],"ghl-000050":["","t"],"ghl-000051":["vT7D46KLEm0","o"],"ghl-000053":["","t"],"ghl-000054":["","t"],"ghl-000055":["rpkxMau0c_8","o"],"ghl-000056":["nmsKG09zDDI","o"],"ghl-000058":["","t"],"ghl-000059":["","t"],"ghl-000060":["","t"],"ghl-000061":["","t"],"ghl-000062":["","t"],"ghl-000063":["","t"],"ghl-000067":["AOh1DKV0DVo","o"],"ghl-000068":["7I8kx-lNqAg","o"],"ghl-000069":["WL5QpvANQj4","o"],"ghl-000070":["LRcvWenpnNk","o"],"ghl-000071":["SGoy7PJOfv8","o"],"ghl-000073":["yP89fquF_oA","o"],"ghl-000074":["LoT1VDKD64k","o"],"ghl-000075":["lDp0i0r8dm8","o"],"ghl-000076":["tHXRYYDDubw","o"],"ghl-000077":["vPjEO3YI_TQ","o"],"ghl-000078":["-ZauO2yGaCc","o"],"ghl-000079":["v3plaR7rzKY","o"],"ghl-000080":["7aTU7SKxAMw","o"],"ghl-000081":["3Qyy_azhfP4","o"],"ghl-000082":["BsylJIw5YV4","o"],"ghl-000083":["QtungZDBzRc","o"],"ghl-000084":["c8jU5hiNtf4","o"],"ghl-000085":["TPAdRuRyuv8","o"],"ghl-000086":["lojbnsVUl20","o"],"ghl-000087":["vrtMdOQF7xY","o"],"ghl-000088":["tFGJ2gKQeng","o"],"ghl-000089":["FkvFbabvrsQ","o"],"ghl-000090":["uqBZMS_0P-I","o"],"ghl-000091":["dNZUQS_nK1U","o"],"ghl-000092":["c-uG7bx6zu0","o"],"ghl-000093":["kBRduupmdmI","o"],"ghl-000094":["byssCfXa4Y0","o"],"ghl-000095":["xYqjsCfPfSQ","o"],"ghl-000096":["wnNwo4zNnQU","o"],"ghl-000097":["H7aRGi6lRj8","o"],"ghl-000098":["oVsZgyojhmk","o"],"ghl-000099":["PYb92OZjfTI","o"],"ghl-000100":["WJzShzUYRlk","o"],"ghl-000101":["HzqWfYU_itQ","o"],"ghl-000102":["Y0QE2a6p6CI","o"],"ghl-000103":["8y_KBC49ND0","o"],"ghl-000104":["lwqzgzG3MXE","o"],"ghl-000105":["mooU3r_zFpQ","o"],"ghl-000106":["q7YjiSHoWsA","o"],"ghl-000107":["esEFAfuTEIc","o"],"ghl-000108":["bGq34rC8JYU","o"],"ghl-000109":["oEbRfVs-bdI","o"],"ghl-000110":["7fk-qa2Md6A","o"],"ghl-000111":["LOutE_kILEE","o"],"ghl-000112":["eN4DXMjEL80","o"],"ghl-000113":["t1DZXmSCrwc","o"],"ghl-000114":["aYGgmaRIrNk","o"],"ghl-000115":["AvdxQoFkU2Y","o"],"ghl-000116":["q9aQ6A9daZo","o"],"ghl-000117":["KZHUhaGU1r0","o"],"ghl-000118":["ihDmV6urooE","o"],"ghl-000120":["nH8SIOFS06k","o"],"ghl-000122":["k1NJDMpE4zg","o"],"ghl-000123":["yS_JJtXqLas","o"],"ghl-000124":["aQ26r5rQw0Y","o"],"ghl-000125":["q2C8r1y0usA","o"],"ghl-000126":["3p15UhbFH2U","o"],"ghl-000127":["v3dKR_XRJH0",""],"ghl-000023":["","t"],"ghl-000036":["","t"],"ghl-000039":["","t"]};
+document.querySelectorAll('details.entry').forEach(function(e){
+ var m=M[e.id];if(!m)return;
+ var body=e.querySelector('.entry-body');if(!body||body.querySelector('.media-bar'))return;
+ var old=body.querySelector('.tts-player');if(old&&m[1])old.remove();
+ var bar=document.createElement('div');bar.className='media-bar';
+ var html='';
+ if(m[0])html+='<a class="media-video" href="https://www.youtube.com/watch?v='+m[0]+'" target="_blank" rel="noopener">▶ 看原视频</a>';
+ if(m[1]==='o')html+='<span class="media-label">听原音</span><audio controls preload="none" src="'+R2+e.id+'.opus"></audio>';
+ else if(m[1]==='t')html+='<span class="media-label">听朗读</span><audio controls preload="none" src="'+R2+e.id+'_tts.mp3"></audio>';
+ bar.innerHTML=html;
+ var fav=body.querySelector('.fav-btn');
+ if(fav&&fav.nextSibling)body.insertBefore(bar,fav.nextSibling);
+ else if(fav)body.appendChild(bar);
+ else body.insertBefore(bar,body.firstChild);
+});})();
+
 /* p76 C11莲花播放器恢复（用户 2026-12-10）：p71原生控件改回C11美化版，
    加后退/快进15秒、倍速、进度条底色与背景一致；旧C11播放器补±15秒。 */
 (function(){
@@ -2882,8 +3012,8 @@ def _render_page(page_name, page_title, page_desc, body, *, compact=False, inlin
         dl_tag = '<span class="fbtn">📥 本页即离线版</span>'
         globals_tag = ''
     else:
-        css_tag = '<link rel="stylesheet" href="style.v5.css?v=20261210p76">'
-        js_tag = '<script src="main.v5.js?v=20261210p76" defer></script>'
+        css_tag = '<link rel="stylesheet" href="style.v5.css?v=20261210p77">'
+        js_tag = '<script src="main.v5.js?v=20261210p77" defer></script>'
         dl_tag = '<a class="fbtn" href="归海录_离线版.html" download>📥 离线版下载</a>'
         globals_tag = ('<script>window.__GHL_PAGE__=' + json.dumps(page_name, ensure_ascii=False) +
                        ';window.__GHL_IDPAGE__=' + _idpage_json +

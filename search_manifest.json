@@ -1,5 +1,5 @@
 {
-  "generated": "ef13577efb41",
+  "generated": "bf6588657a96",
   "count": 127,
   "shared": "search_shared.json",
   "shards": [
@@ -7,7 +7,7 @@
       "file": "search_index_2026.json",
       "page": "2026.html",
       "count": 14,
-      "bytes": 418448
+      "bytes": 418566
     },
     {
       "file": "search_index_2026_2.json",
@@ -25,25 +25,25 @@
       "file": "search_index_2025.json",
       "page": "2025.html",
       "count": 12,
-      "bytes": 204374
+      "bytes": 204461
     },
     {
       "file": "search_index_2024.json",
       "page": "2024.html",
       "count": 21,
-      "bytes": 267023
+      "bytes": 267613
     },
     {
       "file": "search_index_undated.json",
       "page": "undated.html",
       "count": 31,
-      "bytes": 402858
+      "bytes": 403417
     },
     {
       "file": "search_index_undated_2.json",
       "page": "undated.html",
       "count": 10,
-      "bytes": 334845
+      "bytes": 334932
     }
   ]
 }
