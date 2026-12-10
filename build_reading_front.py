@@ -521,6 +521,18 @@ html.sepia .sutra-bg{color:#6b4f2a;opacity:.05}
 .board-hero,.orn-div,main,footer{position:relative;z-index:1}
 @media print{:root,html.dark,html.sepia{--bg:#fff;--ink:#111;--sub:#333;--card:#fff;--card2:#fff;--line:#bbb;--gold:#555;--gold2:#333;--chip:#fff;--shadow:none}html,body{background:#fff!important;color:#111!important}body{background-image:none!important}header,#theme-toggle,#to-top,.sutra-bg,footer,dialog,.searchbar,.sugg,.scrollcue{display:none!important}h1,h2,h3{break-after:avoid;break-inside:avoid}p{orphans:3;widows:3}img,figure{break-inside:avoid;max-width:100%}}
 '''
+css += '''
+/* p76 小按钮统一 + 手机四板块导航放大 */
+.qchips button,.casewall button,.doors a,.vibechips button,.more,.flinks a{font:inherit;font-size:.92em;font-weight:400;padding:.35em 1em;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.85;text-decoration:none;display:inline-block}
+.qchips button:hover,.casewall button:hover,.doors a:hover,.vibechips button:hover,.more:hover,.flinks a:hover{opacity:1;background:transparent;border-color:currentColor;color:inherit}
+.vibechips button.on,html.dark .vibechips button.on{opacity:1;background:rgba(201,165,95,.18);border-color:currentColor;color:inherit}
+#theme-toggle{border:1px solid currentColor;background:transparent;color:inherit;opacity:.85}
+@media(max-width:820px){
+  nav{flex-wrap:wrap;justify-content:flex-start;gap:4px}
+  nav a{padding:5px 6px;flex:none}
+  nav a .navimg{height:24px;width:auto;max-width:none}
+}
+'''
 (out/'reading.css').write_text(css,encoding='utf-8')
 def article_href(article_id):
  e=entries.get(article_id)
@@ -551,7 +563,7 @@ def shell(title,body,home=False,sutra=None):
  f'<meta property="og:type" content="website"><meta property="og:site_name" content="归海录"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{SITEDESC}">'
  +seo+
  '<script>try{var t=localStorage.getItem(\'ghl_theme\');if(t===\'dark\')document.documentElement.classList.add(\'dark\');else if(t===\'sepia\')document.documentElement.classList.add(\'sepia\');else if(!t&&window.matchMedia(\'(prefers-color-scheme: dark)\').matches)document.documentElement.classList.add(\'dark\')}catch(e){}</script>'
- '<link rel="stylesheet" href="reading.css?v=20261123p40">'+analytics_head()+'</head><body>'
+ '<link rel="stylesheet" href="reading.css?v=20261210p76">'+analytics_head()+'</head><body>'
  +(sutra_bg(sutra) if sutra else '')+
  f'<header><a class="brand" href="index.html" aria-label="归海录 首页"><img class="bimg1" src="{TITLE_GUIHAI}" alt="归海录">'
  f'<img class="bimg2" src="{TITLE_SUB}" alt="志远行空·讲课整理">'+('' if home else '<span class="overseas-mark">海外发布</span>')+'</a>'

@@ -505,7 +505,7 @@ document.querySelectorAll('details.entry').forEach(function(e){
  var bar=document.createElement('div');bar.className='media-bar';
  var html='';
  if(m[0])html+='<a class="media-video" href="https://www.youtube.com/watch?v='+m[0]+'" target="_blank" rel="noopener">▶ 看原视频</a>';
- if(m[1]==='o')html+='<span class="media-label">听原音</span><audio controls preload="none" src="'+R2+e.id+'.opus"></audio>';
+ if(m[1]==='o')html+='<span class="media-label">听原音</span><audio controls preload="none" src="'+R2+e.id+'.mp3"></audio>';
  else if(m[1]==='t')html+='<span class="media-label">听朗读</span><audio controls preload="none" src="'+R2+e.id+'_tts.mp3"></audio>';
  bar.innerHTML=html;
  var fav=body.querySelector('.fav-btn');
@@ -538,3 +538,92 @@ document.querySelectorAll('details.entry').forEach(function(e){
  });
  box.innerHTML=html;body.appendChild(box);
 });})();
+
+
+/* p76 C11莲花播放器恢复（用户 2026-12-10）：p71原生控件改回C11美化版，
+   加后退/快进15秒、倍速、进度条底色与背景一致；旧C11播放器补±15秒。 */
+(function(){
+var LOTUS='<svg viewBox="0 0 48 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 2.5 C27.6 7.5 28 12.5 26 17.2 C25.2 18.9 24.6 19.9 24 20.6 C23.4 19.9 22.8 18.9 22 17.2 C20 12.5 20.4 7.5 24 2.5 Z"/><path d="M13.2 5.2 C17.8 7.2 20.6 11 21.2 15.4 C21.4 17 21.2 18.4 20.7 19.6 C19.2 19.1 17.6 18 16.3 16.4 C13.6 13.3 12.4 9.4 13.2 5.2 Z"/><path d="M34.8 5.2 C30.2 7.2 27.4 11 26.8 15.4 C26.6 17 26.8 18.4 27.3 19.6 C28.8 19.1 30.4 18 31.7 16.4 C34.4 13.3 35.6 9.4 34.8 5.2 Z"/><path d="M4.2 13 C8.4 13.3 12 15.3 13.8 18.6 C14.5 20 14.7 21.3 14.5 22.5 C12.8 22.4 11 21.7 9.6 20.5 C7 18.4 5.4 15.9 4.2 13 Z"/><path d="M43.8 13 C39.6 13.3 36 15.3 34.2 18.6 C33.5 20 33.3 21.3 33.5 22.5 C35.2 22.4 37 21.7 38.4 20.5 C41 18.4 42.6 15.9 43.8 13 Z"/><path d="M9 25 C13.8 27.4 18.8 28.5 24 28.5 C29.2 28.5 34.2 27.4 39 25"/></svg>';
+function fmt(s){if(!isFinite(s))return '--:--';s=Math.max(0,Math.floor(s));var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r;}
+function skipBtns(root,audio){
+ var tr=root.querySelector('.tts-transport');if(!tr||tr.querySelector('.tts-skip'))return;
+ var back=document.createElement('button');back.type='button';back.className='tts-skip';back.textContent='−15秒';back.setAttribute('aria-label','后退15秒');
+ var fwd=document.createElement('button');fwd.type='button';fwd.className='tts-skip';fwd.textContent='+15秒';fwd.setAttribute('aria-label','快进15秒');
+ back.addEventListener('click',function(){audio.currentTime=Math.max(0,audio.currentTime-15);});
+ fwd.addEventListener('click',function(){if(isFinite(audio.duration))audio.currentTime=Math.min(audio.duration,audio.currentTime+15);});
+ var play=tr.querySelector('.tts-play');
+ tr.insertBefore(back,play);tr.insertBefore(fwd,play.nextSibling);
+}
+function wire(root){
+ var audio=root.querySelector('audio');if(!audio)return;
+ skipBtns(root,audio);
+ if(root.dataset.p76wired)return;root.dataset.p76wired='1';
+ var playBtn=root.querySelector('.tts-play'),progress=root.querySelector('.tts-progress'),
+     trackwrap=root.querySelector('.tts-trackwrap'),fill=root.querySelector('.tts-fill'),
+     thumb=root.querySelector('.tts-thumb'),curEl=root.querySelector('.tts-cur'),
+     durEl=root.querySelector('.tts-dur'),speedBtns=root.querySelectorAll('.tts-speed'),
+     nowRate=root.querySelector('.tts-now-rate'),rate=1.25;
+ audio.playbackRate=rate;
+ audio.addEventListener('error',function(){var s=audio.getAttribute('src')||'';
+  if(s.slice(-4)==='.mp3'&&s.indexOf('_tts')<0){audio.src=s.slice(0,-4)+'.opus';audio.load();}},true);
+ function render(){durEl.textContent=fmt(audio.duration);
+  var ratio=(isFinite(audio.duration)&&audio.duration>0)?audio.currentTime/audio.duration:0;
+  fill.style.width=(ratio*100)+'%';thumb.style.left=(ratio*100)+'%';
+  curEl.textContent=fmt(audio.currentTime);progress.setAttribute('aria-valuenow',Math.round(ratio*100));}
+ audio.addEventListener('loadedmetadata',render);
+ audio.addEventListener('timeupdate',render);
+ audio.addEventListener('ended',function(){root.classList.remove('is-playing');});
+ playBtn.addEventListener('click',function(){
+  if(audio.paused){var p=audio.play();if(p&&p.catch)p.catch(function(){});root.classList.add('is-playing');}
+  else{audio.pause();root.classList.remove('is-playing');}});
+ function seek(e){var rect=trackwrap.getBoundingClientRect();
+  var ratio=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));
+  if(isFinite(audio.duration))audio.currentTime=ratio*audio.duration;render();}
+ progress.addEventListener('pointerdown',function(e){progress.setPointerCapture(e.pointerId);seek(e);
+  function move(ev){seek(ev);}
+  function up(){progress.removeEventListener('pointermove',move);progress.removeEventListener('pointerup',up);progress.removeEventListener('pointercancel',up);}
+  progress.addEventListener('pointermove',move);progress.addEventListener('pointerup',up);progress.addEventListener('pointercancel',up);});
+ progress.addEventListener('keydown',function(e){if(!isFinite(audio.duration))return;
+  if(e.key==='ArrowRight'){audio.currentTime=Math.min(audio.duration,audio.currentTime+5);e.preventDefault();}
+  if(e.key==='ArrowLeft'){audio.currentTime=Math.max(0,audio.currentTime-5);e.preventDefault();}});
+ speedBtns.forEach(function(btn){btn.addEventListener('click',function(){
+  rate=parseFloat(btn.getAttribute('data-rate'));audio.playbackRate=rate;
+  if(nowRate)nowRate.textContent=btn.textContent;
+  speedBtns.forEach(function(b){b.classList.remove('active');});btn.classList.add('active');});});
+ render();
+}
+function playerHTML(label,src){
+ var full=(label==='文章朗读');
+ return '<div class="tts-player'+(full?'':' simple-player')+'" data-p76="1">'
+ +(full?'<div class="tts-topword" aria-hidden="true">歸海錄</div><div class="tts-kicker">'+LOTUS+'<span>'+label+'</span></div>':'<div class="tts-kicker">'+LOTUS+'<span>'+label+'</span></div>')
+ +'<div class="tts-transport"><button class="tts-play" type="button" aria-label="播放">'
+ +'<svg class="tts-ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+ +'<svg class="tts-ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>'
+ +'<div class="tts-progress" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">'
+ +'<div class="tts-trackwrap"><div class="tts-track"></div><div class="tts-fill"></div>'
+ +'<div class="tts-thumb">'+LOTUS+'</div></div></div>'
+ +'<span class="tts-time"><span class="tts-cur">0:00</span> / <span class="tts-dur">--:--</span></span></div>'
+ +(full?'<div class="tts-emblem"><div class="tts-buddha" aria-hidden="true"></div></div>':'')
+ +'<div class="tts-row"><span class="tts-label">倍速</span>'
+ +'<button class="tts-speed" data-rate="0.75" type="button">0.75×</button>'
+ +'<button class="tts-speed" data-rate="1" type="button">1×</button>'
+ +'<button class="tts-speed active" data-rate="1.25" type="button">1.25×</button>'
+ +'<button class="tts-speed" data-rate="1.5" type="button">1.5×</button>'
+ +'<button class="tts-speed" data-rate="2" type="button">2×</button></div>'
+ +'<div class="tts-now">当前：<span class="tts-now-rate">1.25×</span></div>'
+ +'<audio preload="none" src="'+src+'"></audio></div>';
+}
+document.querySelectorAll('.media-bar').forEach(function(bar){
+ var audio=bar.querySelector('audio');if(!audio)return;
+ var labelEl=bar.querySelector('.media-label');
+ var label=labelEl?(labelEl.textContent.indexOf('朗读')>-1?'文章朗读':'文章原音'):'文章原音';
+ var wrap=document.createElement('div');wrap.innerHTML=playerHTML(label,audio.getAttribute('src'));
+ var player=wrap.firstChild;
+ if(labelEl)labelEl.remove();
+ audio.replaceWith(player);
+ wire(player);
+});
+document.querySelectorAll('.tts-player').forEach(function(root){
+ var audio=root.querySelector('audio');if(audio)skipBtns(root,audio);
+});
+})();
