@@ -2793,8 +2793,8 @@ def _render_page(page_name, page_title, page_desc, body, *, compact=False, inlin
         dl_tag = '<span class="fbtn">📥 本页即离线版</span>'
         globals_tag = ''
     else:
-        css_tag = '<link rel="stylesheet" href="style.v5.css?v=20261125p49">'
-        js_tag = '<script src="main.v5.js?v=20261125p49" defer></script>'
+        css_tag = '<link rel="stylesheet" href="style.v5.css?v=20261210p74">'
+        js_tag = '<script src="main.v5.js?v=20261210p74" defer></script>'
         dl_tag = '<a class="fbtn" href="归海录_离线版.html" download>📥 离线版下载</a>'
         globals_tag = ('<script>window.__GHL_PAGE__=' + json.dumps(page_name, ensure_ascii=False) +
                        ';window.__GHL_IDPAGE__=' + _idpage_json +
@@ -2902,6 +2902,18 @@ css += '''
 .media-video:hover{text-decoration:underline}
 .media-label{font-size:.9em;opacity:.75;white-space:nowrap}
 .media-bar audio{flex:1 1 220px;min-width:0;height:36px}
+
+/* p74 年份页「展开全部/收起全部」：按参考图做圆角质感；暖金纸感配色 */
+.expand-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(255,250,240,.9),rgba(247,239,219,.72));box-shadow:0 2px 8px rgba(90,70,20,.06)}
+#expand-all,#collapse-all{appearance:none;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(201,165,95,.75);border-radius:12px;padding:8px 16px;background:linear-gradient(180deg,#fffdf7 0%,#f3e6c4 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 2px 5px rgba(90,70,20,.14);color:var(--gold2);font:600 14px/1.2 "PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer;transition:transform .12s ease,box-shadow .18s ease,filter .18s ease}
+#expand-all::before{content:"⌄";font-size:16px;line-height:1;transform:translateY(-1px)}
+#collapse-all::before{content:"⌃";font-size:16px;line-height:1;transform:translateY(-1px)}
+#expand-all:hover,#collapse-all:hover{filter:brightness(1.02);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 10px rgba(90,70,20,.18)}
+#expand-all:active,#collapse-all:active{transform:translateY(1px);box-shadow:inset 0 1px 2px rgba(90,70,20,.2)}
+.expand-count{color:var(--muted);font-size:13px;margin-left:2px}
+html.dark .expand-bar{background:linear-gradient(180deg,rgba(16,31,44,.9),rgba(14,30,46,.75));border-color:var(--line);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+html.dark #expand-all,html.dark #collapse-all{background:linear-gradient(180deg,#1a3142,#0f2231);border-color:rgba(201,165,95,.55);color:var(--gold2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 5px rgba(0,0,0,.3)}
+@media(max-width:640px){.expand-bar{gap:8px;padding:8px 10px}#expand-all,#collapse-all{padding:7px 12px;font-size:13px}}
 '''
 (HERE / "style.v5.css").write_text(css, encoding="utf-8", newline="\n")
 js += "\n(()=>{\nconst area=document.querySelector('.story-carousel');if(!area)return;\nconst slides=Array.from(area.children),toggle=document.querySelector('#story-toggle'),next=document.querySelector('#story-next'),position=document.querySelector('#story-position');\nfor(let i=slides.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[slides[i],slides[j]]=[slides[j],slides[i]];}\nlet index=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;\ntry{const previous=sessionStorage.getItem('ghl-last-story');if(slides.length>1&&slides[0].querySelector('h3 a').href===previous){slides.push(slides.shift());}}catch(e){}\nslides.forEach(s=>area.append(s));\nfunction show(){slides.forEach((s,i)=>{s.hidden=i!==index;});position.textContent=(index+1)+' / '+slides.length;try{sessionStorage.setItem('ghl-last-story',slides[index].querySelector('h3 a').href);}catch(e){}}\nfunction update(){toggle.textContent=paused?'自动轮换':'暂停轮换';toggle.setAttribute('aria-pressed',String(paused));}\nnext.addEventListener('click',()=>{index=(index+1)%slides.length;show();});toggle.addEventListener('click',()=>{paused=!paused;update();});\nsetInterval(()=>{if(!paused&&!document.hidden&&!area.matches(':hover')&&!area.contains(document.activeElement)){index=(index+1)%slides.length;show();}},9000);\nshow();update();\n})();\n"
