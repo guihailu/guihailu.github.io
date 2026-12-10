@@ -530,3 +530,10 @@ html.dark .tts-buddha{background-image:url("data:image/png;base64,iVBORw0KGgoAAA
 .expand-bar button{font:inherit;font-size:.92em;padding:.35em 1em;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.85}
 .expand-bar button:hover{opacity:1}
 .expand-count{font-size:.88em;opacity:.7}
+
+/* p71 原视频/音频条 */
+.media-bar{display:flex;align-items:center;gap:.7em;flex-wrap:wrap;margin:2px 0 16px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.media-video{color:var(--gold2);font-weight:600;text-decoration:none;white-space:nowrap}
+.media-video:hover{text-decoration:underline}
+.media-label{font-size:.9em;opacity:.75;white-space:nowrap}
+.media-bar audio{flex:1 1 220px;min-width:0;height:36px}
