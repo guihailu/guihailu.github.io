@@ -513,3 +513,15 @@ document.querySelectorAll('details.entry').forEach(function(e){
  else if(fav)body.appendChild(bar);
  else body.insertBefore(bar,body.firstChild);
 });})();
+
+/* p72 暂无对应影像备注（用户 2026-12-10 点选）：15篇low标题下加克制小备注。 */
+(function(){var N={"ghl-000023":1,"ghl-000036":1,"ghl-000039":1,"ghl-000040":1,"ghl-000041":1,"ghl-000042":1,"ghl-000043":1,"ghl-000052":1,"ghl-000057":1,"ghl-000064":1,"ghl-000065":1,"ghl-000066":1,"ghl-000072":1,"ghl-000119":1,"ghl-000121":1};
+document.querySelectorAll('details.entry').forEach(function(e){
+ if(!N[e.id])return;
+ var body=e.querySelector('.entry-body');if(!body||body.querySelector('.media-note'))return;
+ var note=document.createElement('div');note.className='media-note';note.textContent='暂无对应影像';
+ var fav=body.querySelector('.fav-btn');
+ if(fav&&fav.nextSibling)body.insertBefore(note,fav.nextSibling);
+ else if(fav)body.appendChild(note);
+ else body.insertBefore(note,body.firstChild);
+});})();

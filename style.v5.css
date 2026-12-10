@@ -537,3 +537,5 @@ html.dark .tts-buddha{background-image:url("data:image/png;base64,iVBORw0KGgoAAA
 .media-video:hover{text-decoration:underline}
 .media-label{font-size:.9em;opacity:.75;white-space:nowrap}
 .media-bar audio{flex:1 1 220px;min-width:0;height:36px}
+/* p72 暂无对应影像备注 */
+.media-note{margin:2px 0 16px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:.9em;opacity:.65}
