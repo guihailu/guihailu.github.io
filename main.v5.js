@@ -47,7 +47,7 @@ window.ghlTrack=function(name,data){try{
   if(window._hmt)window._hmt.push(['_trackEvent',name,'click',JSON.stringify(data||{})]);
 }catch(e){}};
 (function(){var p=document.getElementById('progress');function upd(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;p.style.width=(d>0?(h.scrollTop/d)*100:0)+'%';}document.addEventListener('scroll',upd,{passive:true});upd();})();
-(function(){var b=document.getElementById('toggle');if(!b)return;var MOON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';var SUN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.6M19.4 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';var SEPIA='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="4.2"/><path d="M4 17h16M7 20.5h10"/></svg>';var ORDER=['light','dark','sepia'];function cur(){var c=document.documentElement.classList;return c.contains('dark')?'dark':(c.contains('sepia')?'sepia':'light')}function apply(t){var c=document.documentElement.classList;c.remove('dark','sepia');if(t!=='light')c.add(t);try{localStorage.setItem('ghl_theme',t)}catch(e){}}function sync(){var nx=ORDER[(ORDER.indexOf(cur())+1)%3];b.innerHTML=nx==='dark'?MOON:(nx==='sepia'?SEPIA:SUN);b.setAttribute('aria-label',nx==='dark'?'切换晚上模式':(nx==='sepia'?'切换米色模式':'切换白天模式'))}try{var st=localStorage.getItem('ghl_theme');if(st==='dark'||st==='sepia')apply(st)}catch(e){}b.addEventListener('click',function(){apply(ORDER[(ORDER.indexOf(cur())+1)%3]);sync()});sync();})();
+(function(){var b=document.getElementById('toggle');if(!b)return;var MOON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';var SUN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.6M19.4 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';var SEPIA='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="4.2"/><path d="M4 17h16M7 20.5h10"/></svg>';var AUTO='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>';var ORDER=['light','dark','sepia','system'];var _sd=(window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null);function _sys(){return (_sd&&_sd.matches)?'dark':'light'}function saved(){try{var v=localStorage.getItem('ghl_theme');return (v==='light'||v==='dark'||v==='sepia'||v==='system')?v:'system'}catch(e){return 'system'}}function cur(){return saved()}function resolve(t){return t==='system'?_sys():t}function apply(t){var c=document.documentElement.classList;var r=resolve(t);c.remove('dark','sepia');if(r!=='light')c.add(r);try{localStorage.setItem('ghl_theme',t)}catch(e){}}function sync(){var nx=ORDER[(ORDER.indexOf(saved())+1)%4];b.innerHTML=nx==='dark'?MOON:(nx==='sepia'?SEPIA:(nx==='system'?AUTO:SUN));b.setAttribute('aria-label',nx==='dark'?'切换晚上模式':(nx==='sepia'?'切换米色模式':(nx==='system'?'切换跟随系统模式':'切换白天模式')))}apply(saved());if(_sd&&_sd.addEventListener){_sd.addEventListener('change',function(){if(saved()==='system')apply('system')})}b.addEventListener('click',function(){apply(ORDER[(ORDER.indexOf(saved())+1)%4]);sync()});sync();})();
 var GHL_READIDS=["ghl-000001", "ghl-000002", "ghl-000003", "ghl-000004", "ghl-000005", "ghl-000006", "ghl-000007", "ghl-000008", "ghl-000009", "ghl-000010", "ghl-000011", "ghl-000012", "ghl-000013", "ghl-000014", "ghl-000015", "ghl-000016", "ghl-000017", "ghl-000018", "ghl-000019", "ghl-000020", "ghl-000021", "ghl-000022", "ghl-000023", "ghl-000024", "ghl-000025", "ghl-000026", "ghl-000027", "ghl-000028", "ghl-000029", "ghl-000030", "ghl-000031", "ghl-000032", "ghl-000033", "ghl-000034", "ghl-000035", "ghl-000036", "ghl-000037", "ghl-000038", "ghl-000039", "ghl-000040", "ghl-000041", "ghl-000042", "ghl-000043", "ghl-000044", "ghl-000045", "ghl-000046", "ghl-000047", "ghl-000048", "ghl-000049", "ghl-000050", "ghl-000051", "ghl-000052", "ghl-000053", "ghl-000054", "ghl-000055", "ghl-000056", "ghl-000057", "ghl-000058", "ghl-000059", "ghl-000060", "ghl-000061", "ghl-000062", "ghl-000063", "ghl-000064", "ghl-000065", "ghl-000066", "ghl-000067", "ghl-000068", "ghl-000069", "ghl-000070", "ghl-000071", "ghl-000072", "ghl-000073", "ghl-000074", "ghl-000075", "ghl-000076", "ghl-000077", "ghl-000078", "ghl-000079", "ghl-000080", "ghl-000081", "ghl-000082", "ghl-000083", "ghl-000084", "ghl-000085", "ghl-000086", "ghl-000087", "ghl-000088", "ghl-000089", "ghl-000090", "ghl-000091", "ghl-000092", "ghl-000093", "ghl-000094", "ghl-000095", "ghl-000096", "ghl-000097", "ghl-000098", "ghl-000099", "ghl-000100", "ghl-000101", "ghl-000102", "ghl-000103", "ghl-000104", "ghl-000105", "ghl-000106", "ghl-000107", "ghl-000108", "ghl-000109", "ghl-000110", "ghl-000111", "ghl-000112", "ghl-000113", "ghl-000114", "ghl-000115", "ghl-000116", "ghl-000117", "ghl-000118", "ghl-000119", "ghl-000120", "ghl-000121", "ghl-000122", "ghl-000123", "ghl-000124", "ghl-000125", "ghl-000126", "ghl-000127"];
 (function(){var LG=(window.__GHL_LEGACY__||{});var read=[];try{read=JSON.parse(localStorage.getItem('ghl_read')||'[]')}catch(e){}
 /* 已读态一次性迁移（10-14）：旧 sec-NN → ghl；无法映射即丢弃（可接受损失） */
@@ -65,7 +65,7 @@ document.querySelectorAll('.toc a[href^="#ghl-"]').forEach(function(a){
   if(read.indexOf(id)>-1){a.classList.add('done')}
   a.addEventListener('click',function(){
     var d=document.getElementById(id);
-    if(d){d.open=true;if(read.indexOf(id)<0){read.push(id);try{localStorage.setItem('ghl_read',JSON.stringify(read))}catch(e){}}}
+    if(d){d.open=true;try{localStorage.setItem('ghl_last',id)}catch(e){}if(read.indexOf(id)<0){read.push(id);try{localStorage.setItem('ghl_read',JSON.stringify(read))}catch(e){}}}
     document.querySelectorAll('.toc a.here').forEach(function(x){x.classList.remove('here')});
     a.classList.add('here');a.classList.add('done');
     cur=id;
@@ -76,7 +76,7 @@ document.querySelectorAll('.next-read a[href*="#ghl-"]').forEach(function(a){
   a.addEventListener('click',function(){
     var id=a.getAttribute('href').split('#')[1];
     var d=id&&document.getElementById(id);
-    if(d){d.open=true;if(read.indexOf(id)<0){read.push(id);try{localStorage.setItem('ghl_read',JSON.stringify(read))}catch(e){}}}
+    if(d){d.open=true;try{localStorage.setItem('ghl_last',id)}catch(e){}if(read.indexOf(id)<0){read.push(id);try{localStorage.setItem('ghl_read',JSON.stringify(read))}catch(e){}}}
   });
 });
 /* p32 入门先读：路线下一篇链点击即记目标已读（同键同格式；与接着读不同：跨页目标本页无 details 也照记，否则跨页步骤永不打勾）；同页目标同时展开；本篇已读则行内打勾 */
@@ -84,6 +84,7 @@ document.querySelectorAll('.route-next a[href*="#ghl-"]').forEach(function(a){
   a.addEventListener('click',function(){
     var id=a.getAttribute('href').split('#')[1];
     if(!id||!/^ghl-[0-9]+$/.test(id))return;
+    try{localStorage.setItem('ghl_last',id)}catch(e){}
     if(read.indexOf(id)<0){read.push(id);try{localStorage.setItem('ghl_read',JSON.stringify(read))}catch(e){}}
     var d=document.getElementById(id);
     if(d){d.open=true;}
@@ -101,7 +102,7 @@ document.querySelectorAll('.month-nav a[href^="#ghl-"]').forEach(function(a){
   });
 });
 document.querySelectorAll('.entry summary').forEach(function(s){
-  s.addEventListener('click',function(){var e=s.parentElement;if(e&&e.id){cur=e.id;window.ghlTrack('entry_open',{id:e.id});}});
+  s.addEventListener('click',function(){var e=s.parentElement;if(e&&e.id){cur=e.id;try{localStorage.setItem('ghl_last',e.id)}catch(err){}window.ghlTrack('entry_open',{id:e.id});}});
 });
 function findCur(){var best=null;document.querySelectorAll('.entry').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<=120){best=e;}});if(best){cur=best.id;var a=document.querySelector('.toc a[href="#'+cur+'"]');if(a&&!a.classList.contains('here')){document.querySelectorAll('.toc a.here').forEach(function(x){x.classList.remove('here')});a.classList.add('here');}}return cur;}
 document.getElementById('toTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
@@ -135,7 +136,7 @@ var t;document.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout
 /* 跨页锚点（10-19 分页）：旧 #sec-NN / #ghl 若不在本页，按 id→page 表重定向（保留原 hash） */
 (function(){var h=(location.hash||'').slice(1);if(!h)return;if(document.getElementById(h))return;var LG=(window.__GHL_LEGACY__||{});var t=/^sec-[0-9]+$/.test(h)?LG[h]:h;if(!t||!/^ghl-[0-9]+$/.test(t))return;var pg=(window.__GHL_IDPAGE__||{})[t];if(pg&&pg!==(window.__GHL_PAGE__||''))location.replace(pg+'#'+h);})();
 /* 旧 #sec-NN / 新 #ghl 直链（10-14）：载入时展开命中条目（原生锚点负责滚动，这里补展开） */
-(function(){var LG=(window.__GHL_LEGACY__||{});var h=(location.hash||'').slice(1);if(!h)return;var t=/^sec-[0-9]+$/.test(h)?LG[h]:h;if(!t)return;var base=t.replace(/-video$/,'');if(!/^ghl-[0-9]+$/.test(base))return;var d=document.getElementById(base);if(d){d.open=true;if(h!==base){var v=document.getElementById(h);if(v)setTimeout(function(){v.scrollIntoView({block:'center'})},80)}}})();
+(function(){var LG=(window.__GHL_LEGACY__||{});var h=(location.hash||'').slice(1);if(!h)return;var t=/^sec-[0-9]+$/.test(h)?LG[h]:h;if(!t)return;var base=t.replace(/-video$/,'');if(!/^ghl-[0-9]+$/.test(base))return;var d=document.getElementById(base);if(d){d.open=true;try{localStorage.setItem('ghl_last',base)}catch(e){}if(h!==base){var v=document.getElementById(h);if(v)setTimeout(function(){v.scrollIntoView({block:'center'})},80)}}})();
 (function(){var d=document.querySelector('details.tocm');if(d){var wide=null;function sync(){var now=window.innerWidth>960;if(now!==wide){d.open=now;wide=now;}}sync();window.addEventListener('resize',sync);}})();
 (function(){var p=document.querySelector('.intro p');if(p&&p.firstChild&&p.firstChild.nodeType===3){p.firstChild.textContent=p.firstChild.textContent.replace('💜 ','');}})();
 /* ---- 全文检索 v2（10-17 施工窗 2）：简繁归一 + 多字段排序 + 问题入口引导 ---- */
@@ -284,6 +285,88 @@ document.querySelectorAll('.ft-chip').forEach(function(b){b.addEventListener('cl
 /* 10-22 P0：移动端浮动按钮滚动后才出现，避免遮挡卡片摘要 */
 (function(){var ns=document.querySelector('.navstack');if(!ns)return;function v(){ns.classList.toggle('show',window.scrollY>600);}window.addEventListener('scroll',v,{passive:true});v();})();
 
+(()=>{
+const area=document.querySelector('.story-carousel');if(!area)return;
+const slides=Array.from(area.children),toggle=document.querySelector('#story-toggle'),next=document.querySelector('#story-next'),position=document.querySelector('#story-position');
+for(let i=slides.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[slides[i],slides[j]]=[slides[j],slides[i]];}
+let index=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{const previous=sessionStorage.getItem('ghl-last-story');if(slides.length>1&&slides[0].querySelector('h3 a').href===previous){slides.push(slides.shift());}}catch(e){}
+slides.forEach(s=>area.append(s));
+function show(){slides.forEach((s,i)=>{s.hidden=i!==index;});position.textContent=(index+1)+' / '+slides.length;try{sessionStorage.setItem('ghl-last-story',slides[index].querySelector('h3 a').href);}catch(e){}}
+function update(){toggle.textContent=paused?'自动轮换':'暂停轮换';toggle.setAttribute('aria-pressed',String(paused));}
+next.addEventListener('click',()=>{index=(index+1)%slides.length;show();});toggle.addEventListener('click',()=>{paused=!paused;update();});
+setInterval(()=>{if(!paused&&!document.hidden&&!area.matches(':hover')&&!area.contains(document.activeElement)){index=(index+1)%slides.length;show();}},9000);
+show();update();
+})();
+
+document.querySelectorAll('.intro-toggle').forEach(button=>{
+ const intro=button.previousElementSibling;
+ function measure(){button.hidden=!intro.classList.contains('is-expanded')&&intro.scrollHeight<=intro.clientHeight+1;}
+ button.addEventListener('click',()=>{const expanded=intro.classList.toggle('is-expanded');button.setAttribute('aria-expanded',String(expanded));button.textContent=expanded?'收起':'展开全文';measure();});
+ new ResizeObserver(measure).observe(intro);measure();
+});
+
+(function(){var b=document.getElementById('fsbtn');if(!b)return;var order=['','l','xl'];function cur(){var c=document.documentElement.classList;return c.contains('fs-xl')?'xl':(c.contains('fs-l')?'l':'');}b.addEventListener('click',function(){var n=order[(order.indexOf(cur())+1)%order.length];document.documentElement.classList.remove('fs-l','fs-xl');if(n)document.documentElement.classList.add('fs-'+n);try{localStorage.setItem('ghl_fs',n)}catch(e){}});})();
+
+(function(){var g=document.querySelector('.fsgrp');if(!g)return;var btns=[].slice.call(g.querySelectorAll('[data-fs]'));function apply(n,save){var c=document.documentElement.classList;c.remove('fs-s','fs-l','fs-xl');if(n)c.add('fs-'+n);btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-fs')===n))});if(save){try{localStorage.setItem('ghl_fs',n)}catch(e){}}}var cur='';var cl=document.documentElement.classList;if(cl.contains('fs-s'))cur='s';else if(cl.contains('fs-l')||cl.contains('fs-xl'))cur='l';apply(cur,false);btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-fs'),true)})});})();
+
+(function(){var b=document.getElementById('printbtn');if(b)b.addEventListener('click',function(){window.print()});})();
+
+(function(){var b=document.getElementById('lhbtn');if(!b)return;function sync(){b.setAttribute('aria-pressed',String(document.documentElement.classList.contains('lh-loose')))}b.addEventListener('click',function(){var on=document.documentElement.classList.toggle('lh-loose');try{localStorage.setItem('ghl_lh',on?'loose':'')}catch(e){}sync()});sync();})();
+(function(){if(!document.querySelector('.entry-body'))return;var bar=document.createElement('div');bar.id='ghl-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);function upd(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?Math.min(100,Math.max(0,window.scrollY/max*100)):0)+'%'}document.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();})();
+(function(){document.addEventListener('click',function(e){var img=e.target.closest?e.target.closest('.entry-body img'):null;if(!img)return;var ov=document.createElement('div');ov.className='ghl-lightbox';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','大图');var big=document.createElement('img');big.src=img.currentSrc||img.src;big.alt=img.alt||'';ov.appendChild(big);document.body.appendChild(ov);function close(){ov.remove();document.removeEventListener('keydown',onKey)}function onKey(ev){if(ev.key==='Escape')close()}ov.addEventListener('click',close);document.addEventListener('keydown',onKey);});})();
+
+window.__GHL_GLOSSARY__={"修行": "日常过日子里改自己、面对真实，不是躲起来空谈。站内说，修行不能脱离对真实世界的了解；连最起码的品德都没有，再谈修行都是空谈。", "天道": "天上运行的那套道理和法则，跟人间的道理不一样。人常把自己揣测的人间道理当成天道法则，一代一代传下去，就会越传越歪。", "因果": "以前做的事，会在后面结出对应的结果，像一张网一样连着，谁也绕不开。站内说，生死不是两端而是闭环，因果就是那张网。", "轮回": "人去世后，灵魂不是就没了，而是要再走一轮：过一道有时限的门，重新投胎做人。同一类日子过久了，还会在里面打转，站内叫它轮回惯性。", "福报": "人以前攒下的福分，体现在日子顺不顺、条件好不好上；福报厚的人顺顺利利、波折少。但认知配不上福报，错误也会拖得更久。", "前世": "这一世之前的某一世。比如一篇里说，一个孩子的病，牵出一段前世的事；前世做过的事，会连到今生来。", "法界": "看不见的那一界；那一边也有自己的规矩和账本。不过站内也提醒，不是所有的头疼、失眠、情绪低落，都是法界攻击。", "功德": "日常行善、帮人一点点攒下的好，会记下来。站内还讨论过，它能不能转送给别人。", "投胎": "人去世后，灵魂重新进一个新身体、再做一世人。站内说，这要过一道门，还要付成本；走错了，会投错地方。", "仙家": "另一界的同行者，常被问到怎么跟它沟通、怎么感恩。站内说，仙家是同行者，不是工具。"};
+
+(function(){
+var G=window.__GHL_GLOSSARY__||{};
+if(!Object.keys(G).length)return;
+var card=null,cur=null,openedAt=0;
+function close(){if(card)card.hidden=true;if(cur){cur.setAttribute('aria-expanded','false');cur=null;}}
+function open(btn){
+var t=btn.getAttribute('data-term');
+if(!t||!G[t])return;
+if(!card){
+card=document.createElement('div');
+card.id='gcard';card.className='gcard';card.setAttribute('role','dialog');card.hidden=true;
+card.innerHTML='<div class="gcard-t"><span class="gcard-term"></span><button type="button" class="gcard-x" aria-label="关闭释义">×</button></div><p class="gcard-d"></p>';
+document.body.appendChild(card);
+card.querySelector('.gcard-x').addEventListener('click',function(e){e.stopPropagation();close();});
+card.addEventListener('click',function(e){e.stopPropagation();});
+}
+if(cur===btn&&!card.hidden){close();return;}
+if(cur)cur.setAttribute('aria-expanded','false');
+cur=btn;btn.setAttribute('aria-expanded','true');
+card.querySelector('.gcard-term').textContent=t;
+card.querySelector('.gcard-d').textContent=G[t];
+card.hidden=false;
+openedAt=Date.now();
+var r=btn.getBoundingClientRect();
+var cw=card.offsetWidth,ch=card.offsetHeight;
+var vw=window.innerWidth,vh=window.innerHeight;
+var left=Math.max(8,Math.min(r.left,vw-cw-8));
+var top=(r.bottom+8+ch<=vh)?r.bottom+8:Math.max(8,r.top-ch-8);
+card.style.left=left+'px';card.style.top=top+'px';
+}
+document.addEventListener('click',function(e){
+var b=e.target&&e.target.closest?e.target.closest('.gterm'):null;
+if(b){open(b);return;}
+if(card&&!card.hidden)close();
+});
+document.addEventListener('keydown',function(e){
+if(e.key==='Escape'){close();return;}
+var b=e.target&&e.target.closest?e.target.closest('.gterm'):null;
+if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(b);}
+});
+window.addEventListener('scroll',function(){if(card&&!card.hidden&&Date.now()-openedAt>500)close();},true);
+window.addEventListener('resize',function(){if(card&&!card.hidden)close();});
+})();
+
+(function(){document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-ev]'):null;if(b){var f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+b.getAttribute('data-ev')+'?autoplay=1&playsinline=1';f.title='视频';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);return}var c=e.target.closest?e.target.closest('.qchip'):null;if(c){var q=document.getElementById('q');if(q){q.value=c.getAttribute('data-q');q.dispatchEvent(new Event('input',{bubbles:true}));q.focus()}}});})();
+
+(function(){document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-share]'):null;if(!b)return;var d=b.closest('details.entry');var sid=d?d.id:'';var url=location.href.split('#')[0]+(sid?'#'+sid:'');var title=b.getAttribute('data-title')||document.title;var done=function(){var t=b.textContent;b.textContent='已复制';setTimeout(function(){b.textContent=t;},1500);};if(navigator.share){navigator.share({title:title,text:title,url:url}).catch(function(){});return;}function fb(){try{var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();}catch(err){}}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,fb);}else{fb();}});})();
+
+(function(){var POOL=['修行','因果','福报','轮回','孩子','菩萨','鬼','投胎','灵魂','事业','父母','健康','去世','财运','婚姻','天眼','超度','阴债','烧纸','风水','祖先','冤亲','改命','做梦'];var chips=[].slice.call(document.querySelectorAll('.search-hint .qchip'));if(!chips.length)return;function pick(){var p=POOL.slice();for(var i=p.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=p[i];p[i]=p[j];p[j]=t}return p}function apply(){var w=pick();chips.forEach(function(c,i){var v=w[i%w.length];c.textContent=v;c.setAttribute('data-q',v);c.style.opacity=''})}apply();setInterval(function(){var q=document.getElementById('q');if(q&&q.value.trim())return;chips.forEach(function(c){c.style.opacity='0'});setTimeout(apply,480)},12000)})();
 
 (function(){
 document.querySelectorAll('.tts-player').forEach(function(root){
@@ -369,6 +452,27 @@ btn.classList.add('active');
 render();
 });
 })();
+
+/* p63 收藏/稍后读（用户 2026-12-04 点选候选 A）：每篇展开区顶部加收藏钮，
+   本地 ghl_fav 数组保存；首页「我的收藏」条与资料库「只看收藏」共用此键。 */
+(function(){var fav=[];try{fav=JSON.parse(localStorage.getItem('ghl_fav')||'[]')}catch(e){}
+function save(){try{localStorage.setItem('ghl_fav',JSON.stringify(fav))}catch(e){}}
+function paint(b,id){var on=fav.indexOf(id)>-1;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.textContent=on?'★ 已收藏':'☆ 收藏';}
+document.querySelectorAll('details.entry').forEach(function(e){
+ if(!/^ghl-[0-9]+$/.test(e.id))return;
+ var body=e.querySelector('.entry-body');if(!body||body.querySelector('.fav-btn'))return;
+ var b=document.createElement('button');b.type='button';b.className='fav-btn';paint(b,e.id);
+ b.addEventListener('click',function(){
+  var i=fav.indexOf(e.id);
+  if(i>-1)fav.splice(i,1);else fav.push(e.id);
+  save();paint(b,e.id);
+ });
+ body.insertBefore(b,body.firstChild);
+});
+window.addEventListener('storage',function(ev){if(ev.key==='ghl_fav'){try{fav=JSON.parse(ev.newValue||'[]')}catch(e){fav=[]}
+ document.querySelectorAll('details.entry').forEach(function(e){var b=e.querySelector('.fav-btn');if(b)paint(b,e.id);});}});
+})();
+
 /* p70 年份页「展开全部 / 收起全部」：本页篇目多于 1 篇时在正文顶部注入控制条；
    分帧开合（每帧 8 篇）避免长页卡死；收起时滚回控制条位置。 */
 (function(){var entries=[].slice.call(document.querySelectorAll('main.content details.entry'));
@@ -393,15 +497,15 @@ refresh();})();
 
 /* p71 原视频链接+音频批量挂站（用户 2026-12-10 令）：91篇high+巴菲特挂油管原视频与R2原音，
    18篇无视频挂TTS女声（R2），ghl-000010保留原播放器，15篇low不挂。 */
-(function(){var R2='https://pub-b829187d2f4144bf9b42b746b99805b6.r2.dev/';var M={"ghl-000001":["MYvtQoh1RwU","o"],"ghl-000002":["0V8OzZVaX_c","o"],"ghl-000003":["oodtyxwu8Go","o"],"ghl-000004":["j-e46RH8LGk","o"],"ghl-000005":["gLwxKXvXQws","o"],"ghl-000006":["xHdYJWUKCw8","o"],"ghl-000007":["Qd9ul3e5-os","o"],"ghl-000008":["Ao-W1XvKz1c","o"],"ghl-000009":["_dKa5E6qq0Q","o"],"ghl-000011":["gFXCnoNw6BA","o"],"ghl-000012":["","t"],"ghl-000013":["xvRbE16qPY8","o"],"ghl-000014":["FtAhiJdn9TQ","o"],"ghl-000015":["t7FUyb43x_M","o"],"ghl-000016":["","t"],"ghl-000017":["e20PrGr1pgk","o"],"ghl-000018":["KwmuMHqPjn8","o"],"ghl-000019":["H3nK8JGzL9M","o"],"ghl-000020":["iXIYN3CbFlM","o"],"ghl-000021":["diXg7WX2K3o","o"],"ghl-000022":["","t"],"ghl-000024":["","t"],"ghl-000025":["","t"],"ghl-000026":["","t"],"ghl-000027":["qgRiZrp1VQM","o"],"ghl-000028":["kvfj6CElqlU","o"],"ghl-000029":["ucmQoIkw4rE","o"],"ghl-000030":["PNAEQyRmvJs","o"],"ghl-000031":["MyWzroX5jN4","o"],"ghl-000032":["XzNdn3wjAM0","o"],"ghl-000033":["AdbCVWVqGD4","o"],"ghl-000034":["ZBOxZFOXOAQ","o"],"ghl-000035":["R917BzrEeNQ","o"],"ghl-000037":["BSzOnhRT8u4","o"],"ghl-000038":["xgSOBLgX2LI","o"],"ghl-000044":["wk7XhVi43hA","o"],"ghl-000045":["UvKZxKs8vbg","o"],"ghl-000046":["RPyT1WYxhX8","o"],"ghl-000047":["","t"],"ghl-000048":["","t"],"ghl-000049":["","t"],"ghl-000050":["","t"],"ghl-000051":["vT7D46KLEm0","o"],"ghl-000053":["","t"],"ghl-000054":["","t"],"ghl-000055":["rpkxMau0c_8","o"],"ghl-000056":["nmsKG09zDDI","o"],"ghl-000058":["","t"],"ghl-000059":["","t"],"ghl-000060":["","t"],"ghl-000061":["","t"],"ghl-000062":["","t"],"ghl-000063":["","t"],"ghl-000067":["AOh1DKV0DVo","o"],"ghl-000068":["7I8kx-lNqAg","o"],"ghl-000069":["WL5QpvANQj4","o"],"ghl-000070":["LRcvWenpnNk","o"],"ghl-000071":["SGoy7PJOfv8","o"],"ghl-000073":["yP89fquF_oA","o"],"ghl-000074":["LoT1VDKD64k","o"],"ghl-000075":["lDp0i0r8dm8","o"],"ghl-000076":["tHXRYYDDubw","o"],"ghl-000077":["vPjEO3YI_TQ","o"],"ghl-000078":["-ZauO2yGaCc","o"],"ghl-000079":["v3plaR7rzKY","o"],"ghl-000080":["7aTU7SKxAMw","o"],"ghl-000081":["3Qyy_azhfP4","o"],"ghl-000082":["BsylJIw5YV4","o"],"ghl-000083":["QtungZDBzRc","o"],"ghl-000084":["c8jU5hiNtf4","o"],"ghl-000085":["TPAdRuRyuv8","o"],"ghl-000086":["lojbnsVUl20","o"],"ghl-000087":["vrtMdOQF7xY","o"],"ghl-000088":["tFGJ2gKQeng","o"],"ghl-000089":["FkvFbabvrsQ","o"],"ghl-000090":["uqBZMS_0P-I","o"],"ghl-000091":["dNZUQS_nK1U","o"],"ghl-000092":["c-uG7bx6zu0","o"],"ghl-000093":["kBRduupmdmI","o"],"ghl-000094":["byssCfXa4Y0","o"],"ghl-000095":["xYqjsCfPfSQ","o"],"ghl-000096":["wnNwo4zNnQU","o"],"ghl-000097":["H7aRGi6lRj8","o"],"ghl-000098":["oVsZgyojhmk","o"],"ghl-000099":["PYb92OZjfTI","o"],"ghl-000100":["WJzShzUYRlk","o"],"ghl-000101":["HzqWfYU_itQ","o"],"ghl-000102":["Y0QE2a6p6CI","o"],"ghl-000103":["8y_KBC49ND0","o"],"ghl-000104":["lwqzgzG3MXE","o"],"ghl-000105":["mooU3r_zFpQ","o"],"ghl-000106":["q7YjiSHoWsA","o"],"ghl-000107":["esEFAfuTEIc","o"],"ghl-000108":["bGq34rC8JYU","o"],"ghl-000109":["oEbRfVs-bdI","o"],"ghl-000110":["7fk-qa2Md6A","o"],"ghl-000111":["LOutE_kILEE","o"],"ghl-000112":["eN4DXMjEL80","o"],"ghl-000113":["t1DZXmSCrwc","o"],"ghl-000114":["aYGgmaRIrNk","o"],"ghl-000115":["AvdxQoFkU2Y","o"],"ghl-000116":["q9aQ6A9daZo","o"],"ghl-000117":["KZHUhaGU1r0","o"],"ghl-000118":["ihDmV6urooE","o"],"ghl-000120":["nH8SIOFS06k","o"],"ghl-000122":["k1NJDMpE4zg","o"],"ghl-000123":["yS_JJtXqLas","o"],"ghl-000124":["aQ26r5rQw0Y","o"],"ghl-000125":["q2C8r1y0usA","o"],"ghl-000126":["3p15UhbFH2U","o"],"ghl-000127":["v3dKR_XRJH0",""],"ghl-000023":["","t"],"ghl-000036":["","t"],"ghl-000039":["","t"]};
+(function(){var R2='https://pub-b829187d2f4144bf9b42b746b99805b6.r2.dev/';var M={"ghl-000001":["MYvtQoh1RwU","o"],"ghl-000002":["0V8OzZVaX_c","o"],"ghl-000003":["oodtyxwu8Go","o"],"ghl-000004":["j-e46RH8LGk","o"],"ghl-000005":["gLwxKXvXQws","o"],"ghl-000006":["xHdYJWUKCw8","o"],"ghl-000007":["Qd9ul3e5-os","o"],"ghl-000008":["Ao-W1XvKz1c","o"],"ghl-000009":["_dKa5E6qq0Q","o"],"ghl-000011":["gFXCnoNw6BA","o"],"ghl-000012":["","t"],"ghl-000013":["xvRbE16qPY8","o"],"ghl-000014":["FtAhiJdn9TQ","o"],"ghl-000015":["t7FUyb43x_M","o"],"ghl-000016":["","t"],"ghl-000017":["e20PrGr1pgk","o"],"ghl-000018":["KwmuMHqPjn8","o"],"ghl-000019":["H3nK8JGzL9M","o"],"ghl-000020":["iXIYN3CbFlM","o"],"ghl-000021":["diXg7WX2K3o","o"],"ghl-000022":["","t"],"ghl-000023":["","t"],"ghl-000024":["","t"],"ghl-000025":["","t"],"ghl-000026":["","t"],"ghl-000027":["qgRiZrp1VQM","o"],"ghl-000028":["kvfj6CElqlU","o"],"ghl-000029":["ucmQoIkw4rE","o"],"ghl-000030":["PNAEQyRmvJs","o"],"ghl-000031":["MyWzroX5jN4","o"],"ghl-000032":["XzNdn3wjAM0","o"],"ghl-000033":["AdbCVWVqGD4","o"],"ghl-000034":["ZBOxZFOXOAQ","o"],"ghl-000035":["R917BzrEeNQ","o"],"ghl-000036":["","t"],"ghl-000037":["BSzOnhRT8u4","o"],"ghl-000038":["xgSOBLgX2LI","o"],"ghl-000039":["","t"],"ghl-000044":["wk7XhVi43hA","o"],"ghl-000045":["UvKZxKs8vbg","o"],"ghl-000046":["RPyT1WYxhX8","o"],"ghl-000047":["","t"],"ghl-000048":["","t"],"ghl-000049":["","t"],"ghl-000050":["","t"],"ghl-000051":["vT7D46KLEm0","o"],"ghl-000053":["","t"],"ghl-000054":["","t"],"ghl-000055":["rpkxMau0c_8","o"],"ghl-000056":["nmsKG09zDDI","o"],"ghl-000058":["","t"],"ghl-000059":["","t"],"ghl-000060":["","t"],"ghl-000061":["","t"],"ghl-000062":["","t"],"ghl-000063":["","t"],"ghl-000067":["AOh1DKV0DVo","o"],"ghl-000068":["7I8kx-lNqAg","o"],"ghl-000069":["WL5QpvANQj4","o"],"ghl-000070":["LRcvWenpnNk","o"],"ghl-000071":["SGoy7PJOfv8","o"],"ghl-000073":["yP89fquF_oA","o"],"ghl-000074":["LoT1VDKD64k","o"],"ghl-000075":["lDp0i0r8dm8","o"],"ghl-000076":["tHXRYYDDubw","o"],"ghl-000077":["vPjEO3YI_TQ","o"],"ghl-000078":["-ZauO2yGaCc","o"],"ghl-000079":["v3plaR7rzKY","o"],"ghl-000080":["7aTU7SKxAMw","o"],"ghl-000081":["3Qyy_azhfP4","o"],"ghl-000082":["BsylJIw5YV4","o"],"ghl-000083":["QtungZDBzRc","o"],"ghl-000084":["c8jU5hiNtf4","o"],"ghl-000085":["TPAdRuRyuv8","o"],"ghl-000086":["lojbnsVUl20","o"],"ghl-000087":["vrtMdOQF7xY","o"],"ghl-000088":["tFGJ2gKQeng","o"],"ghl-000089":["FkvFbabvrsQ","o"],"ghl-000090":["uqBZMS_0P-I","o"],"ghl-000091":["dNZUQS_nK1U","o"],"ghl-000092":["c-uG7bx6zu0","o"],"ghl-000093":["kBRduupmdmI","o"],"ghl-000094":["byssCfXa4Y0","o"],"ghl-000095":["xYqjsCfPfSQ","o"],"ghl-000096":["wnNwo4zNnQU","o"],"ghl-000097":["H7aRGi6lRj8","o"],"ghl-000098":["oVsZgyojhmk","o"],"ghl-000099":["PYb92OZjfTI","o"],"ghl-000100":["WJzShzUYRlk","o"],"ghl-000101":["HzqWfYU_itQ","o"],"ghl-000102":["Y0QE2a6p6CI","o"],"ghl-000103":["8y_KBC49ND0","o"],"ghl-000104":["lwqzgzG3MXE","o"],"ghl-000105":["mooU3r_zFpQ","o"],"ghl-000106":["q7YjiSHoWsA","o"],"ghl-000107":["esEFAfuTEIc","o"],"ghl-000108":["bGq34rC8JYU","o"],"ghl-000109":["oEbRfVs-bdI","o"],"ghl-000110":["7fk-qa2Md6A","o"],"ghl-000111":["LOutE_kILEE","o"],"ghl-000112":["eN4DXMjEL80","o"],"ghl-000113":["t1DZXmSCrwc","o"],"ghl-000114":["aYGgmaRIrNk","o"],"ghl-000115":["AvdxQoFkU2Y","o"],"ghl-000116":["q9aQ6A9daZo","o"],"ghl-000117":["KZHUhaGU1r0","o"],"ghl-000118":["ihDmV6urooE","o"],"ghl-000120":["nH8SIOFS06k","o"],"ghl-000122":["k1NJDMpE4zg","o"],"ghl-000123":["yS_JJtXqLas","o"],"ghl-000124":["aQ26r5rQw0Y","o"],"ghl-000125":["q2C8r1y0usA","o"],"ghl-000126":["3p15UhbFH2U","o"],"ghl-000127":["v3dKR_XRJH0","o"]};
 document.querySelectorAll('details.entry').forEach(function(e){
  var m=M[e.id];if(!m)return;
  var body=e.querySelector('.entry-body');if(!body||body.querySelector('.media-bar'))return;
- var old=body.querySelector('.tts-player');if(old&&m[1])old.remove();
+ var old=body.querySelector('.tts-player');if(old)old.remove();
  var bar=document.createElement('div');bar.className='media-bar';
  var html='';
  if(m[0])html+='<a class="media-video" href="https://www.youtube.com/watch?v='+m[0]+'" target="_blank" rel="noopener">▶ 看原视频</a>';
- if(m[1]==='o')html+='<span class="media-label">听原音</span><audio controls preload="none" src="'+R2+e.id+'.opus"></audio>';
+ if(m[1]==='o')html+='<span class="media-label">听原音</span><audio controls preload="none" src="'+R2+e.id+'.mp3"></audio>';
  else if(m[1]==='t')html+='<span class="media-label">听朗读</span><audio controls preload="none" src="'+R2+e.id+'_tts.mp3"></audio>';
  bar.innerHTML=html;
  var fav=body.querySelector('.fav-btn');
@@ -409,6 +513,32 @@ document.querySelectorAll('details.entry').forEach(function(e){
  else if(fav)body.appendChild(bar);
  else body.insertBefore(bar,body.firstChild);
 });})();
+
+/* p72 暂无对应影像备注（用户 2026-12-10 点选）：15篇low标题下加克制小备注。 */
+(function(){var N={"ghl-000023":1,"ghl-000036":1,"ghl-000039":1,"ghl-000040":1,"ghl-000041":1,"ghl-000042":1,"ghl-000043":1,"ghl-000052":1,"ghl-000057":1,"ghl-000064":1,"ghl-000065":1,"ghl-000066":1,"ghl-000072":1,"ghl-000119":1,"ghl-000121":1};
+document.querySelectorAll('details.entry').forEach(function(e){
+ if(!N[e.id])return;
+ var body=e.querySelector('.entry-body');if(!body||body.querySelector('.media-note'))return;
+ var note=document.createElement('div');note.className='media-note';note.textContent='暂无对应影像';
+ var fav=body.querySelector('.fav-btn');
+ if(fav&&fav.nextSibling)body.insertBefore(note,fav.nextSibling);
+ else if(fav)body.appendChild(note);
+ else body.insertBefore(note,body.firstChild);
+});})();
+
+/* p73 今日一练互链（用户 2026-12-10 批准）：17对已发布短片挂文章底部，7对未发布不上。 */
+(function(){var P={"ghl-000004": [["顺风顺水的时候，停下来问一句：这条路，是不是太顺了？", "聪明人走进死局", "EP02", "7702694461725248822"]], "ghl-000022": [["下一步棋之前，先看清整盘棋，再落子。", "人生如棋，别做那个臭棋篓子", "EP03", "7703099351211593001"]], "ghl-000026": [["忙之前先问一句：这件事，选对方向了吗？", "选择大于努力", "EP04", "7703144551220923690"]], "ghl-000024": [["情绪上来的时候，先别做决定。把这支两分钟的短片看完，再回来处理那件事。", "别让一次情绪崩溃，毁掉你所有进步", "EP05", "7703986070265810210"]], "ghl-000020": [["灵机一动想走捷径时，先停三秒，想想代价谁来付。", "蠢人的灵机一动，比坏人的算计更可怕", "EP06", "7704864129823165746"]], "ghl-000080": [["又在同一个地方栽倒时，先找脑子里那堵没拆的墙。", "年年栽在同一个地方，是脑子里有一堵没拆的墙", "EP14", "7710977947968032040"]], "ghl-000083": [["每一步都对却越走越偏时，停下来核对最初的方向。", "每一步都对，为什么最后还是错了", "EP15", "7708617825635650850"]], "ghl-000017": [["被人让路时，先分清：让的是你，还是你身后的东西。", "森林里让路的，不是你，是你身后的狮子", "EP20", "7706736758548958483"]], "ghl-000062": [["逼孩子之前，先想想三年后剩下的是成绩还是关系。", "逼孩子学三年，换来的可能只是关系更坏", "EP21", "7707564980593380659"]], "ghl-000034": [["只给不回的关系，先停下来看看自己还剩多少。", "只给不回，再聪明也会耗干", "EP25", "7709477865951104296"]], "ghl-000033": [["遇到难局，先别急着破，先看清自己身在什么局。", "破万法（一）：先看清你身在什么局", "EP07", "7705420489677638955"], ["一件事反复不成，先找那根一直没换的梁。", "生意黄了两回，他换了所有东西，唯独没换那根梁", "EP08", "7705842517127843098"], ["人人都心动的时候，先问一句：退路在哪扇门？", "一桌人都心动了，他先问的却是从哪扇门出去", "EP09", "7706192561496460582"]], "ghl-000067": [["遇到难局，先别急着破，先看清自己身在什么局。", "破万法（一）：先看清你身在什么局", "EP07", "7705420489677638955"], ["一件事反复不成，先找那根一直没换的梁。", "生意黄了两回，他换了所有东西，唯独没换那根梁", "EP08", "7705842517127843098"], ["人人都心动的时候，先问一句：退路在哪扇门？", "一桌人都心动了，他先问的却是从哪扇门出去", "EP09", "7706192561496460582"]], "ghl-000052": [["有人让你不敢怀疑时，先把怀疑请回来。", "骗子最狠的不是骗钱，是让你不敢怀疑", "EP19", "7706882206492331299"]], "ghl-000053": [["有人让你不敢怀疑时，先把怀疑请回来。", "骗子最狠的不是骗钱，是让你不敢怀疑", "EP19", "7706882206492331299"]], "ghl-000054": [["有人让你不敢怀疑时，先把怀疑请回来。", "骗子最狠的不是骗钱，是让你不敢怀疑", "EP19", "7706882206492331299"]], "ghl-000069": [["把一个愿望拆成今天能做的一小步。", "天天想没用，愿望拆不成步骤，就只是妄念", "EP22", "7707639193706466614"], ["想证明自己的时候，先问：这判断是我自己的吗？", "总想证明自己，说明你的判断长在别人身上", "EP23", "7707909961711471923"], ["和父母相处，留一个刺猬的距离，近而不扎。", "和父母之间，要留一个刺猬的距离", "EP24", "7708364652412931368"]]};
+document.querySelectorAll('details.entry').forEach(function(e){
+ var items=P[e.id];if(!items)return;
+ var body=e.querySelector('.entry-body');if(!body||body.querySelector('.practice-box'))return;
+ var box=document.createElement('div');box.className='practice-box';
+ var html='<div class="practice-title">今日一练</div>';
+ items.forEach(function(it){
+  html+='<p class="practice-action">'+it[0]+'</p><p class="practice-link"><a href="https://www.douyin.com/video/'+it[3]+'" target="_blank" rel="noopener">▶ 《'+it[1]+'》（讲堂号 '+it[2]+'）</a></p>';
+ });
+ box.innerHTML=html;body.appendChild(box);
+});})();
+
 
 /* p76 C11莲花播放器恢复（用户 2026-12-10）：p71原生控件改回C11美化版，
    加后退/快进15秒、倍速、进度条底色与背景一致；旧C11播放器补±15秒。 */
@@ -497,7 +627,6 @@ document.querySelectorAll('.tts-player').forEach(function(root){
  var audio=root.querySelector('audio');if(audio)skipBtns(root,audio);
 });
 })();
-
 
 /* p77 顶栏下滑自动隐藏、上滑/回顶出现 */
 (function(){var bar=document.querySelector('.sitebar');if(!bar)return;var lastY=window.scrollY;
