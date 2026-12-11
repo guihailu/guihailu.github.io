@@ -636,3 +636,9 @@ html.dark .tts-buddha{background-image:url("data:image/png;base64,iVBORw0KGgoAAA
   .tts-voice-btn{font-size:12px;min-height:30px;min-width:48px;padding:5px 8px}
   .tts-row{gap:5px}
 }
+
+/* p80 手机点播修复：播放键热区扩至52px（视觉不变）、加载/失败态可见反馈 */
+.tts-play{position:relative}
+.tts-play::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.tts-player.is-loading .tts-play{opacity:.5}
+.tts-player.is-error .tts-play{opacity:.5}
