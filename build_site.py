@@ -2644,18 +2644,28 @@ function wire(root){
      durEl=root.querySelector('.tts-dur'),speedBtns=root.querySelectorAll('.tts-speed'),
      nowRate=root.querySelector('.tts-now-rate'),rate=1.25;
  audio.playbackRate=rate;
- audio.addEventListener('error',function(){var s=audio.getAttribute('src')||'';
-  if(s.slice(-4)==='.mp3'&&s.indexOf('_tts')<0){audio.src=s.slice(0,-4)+'.opus';audio.load();}},true);
+ var wantPlay=false,retries=0,lastFail=0,baseSrc=audio.getAttribute('src');
+ function setState(){root.classList.toggle('is-playing',!audio.paused&&!audio.ended);playBtn.setAttribute('aria-label',audio.paused?'播放':'暂停');}
+ function onFail(){if(!wantPlay)return;var now=Date.now();if(now-lastFail<800)return;lastFail=now;
+  if(retries<2){retries++;audio.src=baseSrc+(baseSrc.indexOf('?')>-1?'&':'?')+'r='+retries;audio.playbackRate=rate;audio.load();
+   setTimeout(function(){if(wantPlay){var p=audio.play();if(p&&p.catch)p.catch(onFail);}},600);}
+  else{wantPlay=false;root.classList.remove('is-loading','is-playing');root.classList.add('is-error');setState();}}
+ function tryPlay(){wantPlay=true;root.classList.remove('is-error');root.classList.add('is-loading');
+  var p;try{p=audio.play();}catch(e){onFail();return;}if(p&&p.catch)p.catch(onFail);}
+ audio.addEventListener('playing',function(){retries=0;root.classList.remove('is-loading','is-error');setState();});
+ audio.addEventListener('pause',function(){root.classList.remove('is-loading');setState();});
+ audio.addEventListener('waiting',function(){if(wantPlay)root.classList.add('is-loading');});
+ audio.addEventListener('error',function(){onFail();},true);
  function render(){durEl.textContent=fmt(audio.duration);
   var ratio=(isFinite(audio.duration)&&audio.duration>0)?audio.currentTime/audio.duration:0;
   fill.style.width=(ratio*100)+'%';thumb.style.left=(ratio*100)+'%';
   curEl.textContent=fmt(audio.currentTime);progress.setAttribute('aria-valuenow',Math.round(ratio*100));}
  audio.addEventListener('loadedmetadata',render);
  audio.addEventListener('timeupdate',render);
- audio.addEventListener('ended',function(){root.classList.remove('is-playing');});
+ audio.addEventListener('ended',function(){wantPlay=false;root.classList.remove('is-playing','is-loading');setState();});
  playBtn.addEventListener('click',function(){
-  if(audio.paused){var p=audio.play();if(p&&p.catch)p.catch(function(){});root.classList.add('is-playing');}
-  else{audio.pause();root.classList.remove('is-playing');}});
+  if(audio.paused){if(root.classList.contains('is-error'))retries=0;tryPlay();}
+  else{wantPlay=false;audio.pause();}});
  function seek(e){var rect=trackwrap.getBoundingClientRect();
   var ratio=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));
   if(isFinite(audio.duration))audio.currentTime=ratio*audio.duration;render();}
@@ -2882,8 +2892,8 @@ def _render_page(page_name, page_title, page_desc, body, *, compact=False, inlin
         dl_tag = '<span class="fbtn">📥 本页即离线版</span>'
         globals_tag = ''
     else:
-        css_tag = '<link rel="stylesheet" href="style.v5.css?v=20261210p78">'
-        js_tag = '<script src="main.v5.js?v=20261210p78" defer></script>'
+        css_tag = '<link rel="stylesheet" href="style.v5.css?v=20261211p80">'
+        js_tag = '<script src="main.v5.js?v=20261211p80" defer></script>'
         dl_tag = '<a class="fbtn" href="归海录_离线版.html" download>📥 离线版下载</a>'
         globals_tag = ('<script>window.__GHL_PAGE__=' + json.dumps(page_name, ensure_ascii=False) +
                        ';window.__GHL_IDPAGE__=' + _idpage_json +
@@ -3095,6 +3105,13 @@ css += '''
   .tts-voice-btn{font-size:12px;min-height:30px;min-width:48px;padding:5px 8px}
   .tts-row{gap:5px}
 }
+'''
+css += '''
+/* p80 手机点播修复：播放键热区扩至52px（视觉不变）、加载/失败态可见反馈 */
+.tts-play{position:relative}
+.tts-play::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.tts-player.is-loading .tts-play{opacity:.5}
+.tts-player.is-error .tts-play{opacity:.5}
 '''
 js = js.replace("_READIDS_PLACEHOLDER_", json.dumps(sorted(e['id'] for e in _entries)), 1)
 (HERE / "main.v5.js").write_text(js, encoding="utf-8", newline="\n")
