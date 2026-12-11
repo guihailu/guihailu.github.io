@@ -656,3 +656,23 @@ window.addEventListener('scroll',function(){var y=window.scrollY;
 if(y>140&&y>lastY+4)bar.classList.add('bar-hidden');
 else if(y<lastY-4||y<=140)bar.classList.remove('bar-hidden');
 lastY=y;},{passive:true});})();
+
+/* p81 对标落地（2026-12-11）：篇尾常驻块（Sadhguru）+ 卡片微观证据徽标（Insight Timer） */
+(function(){var V=["ghl-000001", "ghl-000002", "ghl-000003", "ghl-000004", "ghl-000005", "ghl-000006", "ghl-000007", "ghl-000008", "ghl-000009", "ghl-000010", "ghl-000011", "ghl-000013", "ghl-000014", "ghl-000015", "ghl-000017", "ghl-000018", "ghl-000019", "ghl-000020", "ghl-000021", "ghl-000027", "ghl-000028", "ghl-000029", "ghl-000030", "ghl-000031", "ghl-000032", "ghl-000033", "ghl-000034", "ghl-000035", "ghl-000037", "ghl-000038", "ghl-000044", "ghl-000045", "ghl-000046", "ghl-000051", "ghl-000055", "ghl-000056", "ghl-000067", "ghl-000068", "ghl-000069", "ghl-000070", "ghl-000071", "ghl-000073", "ghl-000074", "ghl-000075", "ghl-000076", "ghl-000077", "ghl-000078", "ghl-000079", "ghl-000080", "ghl-000081", "ghl-000082", "ghl-000083", "ghl-000084", "ghl-000085", "ghl-000086", "ghl-000087", "ghl-000088", "ghl-000089", "ghl-000090", "ghl-000091", "ghl-000092", "ghl-000093", "ghl-000094", "ghl-000095", "ghl-000096", "ghl-000097", "ghl-000098", "ghl-000099", "ghl-000100", "ghl-000101", "ghl-000102", "ghl-000103", "ghl-000104", "ghl-000105", "ghl-000106", "ghl-000107", "ghl-000108", "ghl-000109", "ghl-000110", "ghl-000111", "ghl-000112", "ghl-000113", "ghl-000114", "ghl-000115", "ghl-000116", "ghl-000117", "ghl-000118", "ghl-000120", "ghl-000122", "ghl-000123", "ghl-000124", "ghl-000125", "ghl-000126", "ghl-000127"],A=["ghl-000001", "ghl-000002", "ghl-000003", "ghl-000004", "ghl-000005", "ghl-000006", "ghl-000007", "ghl-000008", "ghl-000009", "ghl-000011", "ghl-000012", "ghl-000013", "ghl-000014", "ghl-000015", "ghl-000016", "ghl-000017", "ghl-000018", "ghl-000019", "ghl-000020", "ghl-000021", "ghl-000022", "ghl-000023", "ghl-000024", "ghl-000025", "ghl-000026", "ghl-000027", "ghl-000028", "ghl-000029", "ghl-000030", "ghl-000031", "ghl-000032", "ghl-000033", "ghl-000034", "ghl-000035", "ghl-000036", "ghl-000037", "ghl-000038", "ghl-000039", "ghl-000044", "ghl-000045", "ghl-000046", "ghl-000047", "ghl-000048", "ghl-000049", "ghl-000050", "ghl-000051", "ghl-000053", "ghl-000054", "ghl-000055", "ghl-000056", "ghl-000058", "ghl-000059", "ghl-000060", "ghl-000061", "ghl-000062", "ghl-000063", "ghl-000067", "ghl-000068", "ghl-000069", "ghl-000070", "ghl-000071", "ghl-000073", "ghl-000074", "ghl-000075", "ghl-000076", "ghl-000077", "ghl-000078", "ghl-000079", "ghl-000080", "ghl-000081", "ghl-000082", "ghl-000083", "ghl-000084", "ghl-000085", "ghl-000086", "ghl-000087", "ghl-000088", "ghl-000089", "ghl-000090", "ghl-000091", "ghl-000092", "ghl-000093", "ghl-000094", "ghl-000095", "ghl-000096", "ghl-000097", "ghl-000098", "ghl-000099", "ghl-000100", "ghl-000101", "ghl-000102", "ghl-000103", "ghl-000104", "ghl-000105", "ghl-000106", "ghl-000107", "ghl-000108", "ghl-000109", "ghl-000110", "ghl-000111", "ghl-000112", "ghl-000113", "ghl-000114", "ghl-000115", "ghl-000116", "ghl-000117", "ghl-000118", "ghl-000120", "ghl-000122", "ghl-000123", "ghl-000124", "ghl-000125", "ghl-000126", "ghl-000127"];
+document.querySelectorAll('details.entry').forEach(function(e){
+ var body=e.querySelector('.entry-body');if(!body||body.querySelector('.tail-next'))return;
+ var box=document.createElement('div');box.className='tail-next';
+ box.innerHTML='<div class="tail-next-title">接着看</div><div class="tail-next-links">'
+ +'<a href="topics.html">按问题找</a><a href="newcomer.html">新人入口</a><a href="all.html">全部条目</a></div>';
+ body.appendChild(box);});
+document.querySelectorAll('.cat-item').forEach(function(it){
+ if(it.querySelector('.cat-badge'))return;
+ var a=it.querySelector('a[href*="#ghl-"]');if(!a)return;
+ var id=a.getAttribute('href').split('#')[1];var tags=[];
+ if(V.indexOf(id)>-1)tags.push('有视频');
+ if(A.indexOf(id)>-1)tags.push('可听');
+ if(!tags.length)return;
+ var sp=document.createElement('span');sp.className='cat-badge';sp.textContent=tags.join(' · ');
+ var t=it.querySelector('.cat-time');
+ if(t&&t.nextSibling)it.insertBefore(sp,t.nextSibling);else it.appendChild(sp);});
+})();

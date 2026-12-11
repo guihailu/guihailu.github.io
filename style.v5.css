@@ -642,3 +642,10 @@ html.dark .tts-buddha{background-image:url("data:image/png;base64,iVBORw0KGgoAAA
 .tts-play::after{content:"";position:absolute;inset:-8px;border-radius:50%}
 .tts-player.is-loading .tts-play{opacity:.5}
 .tts-player.is-error .tts-play{opacity:.5}
+
+/* p81 篇尾常驻块+卡片徽标：按钮与展开/收起同套（透明底+currentColor描边+999圆角） */
+.tail-next{margin:22px 0 6px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tail-next-title{font-weight:700;margin-bottom:10px}
+.tail-next-links{display:flex;flex-wrap:wrap;gap:8px}
+.tail-next-links a{display:inline-block;padding:6px 14px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;text-decoration:none;font-size:.92em}
+.cat-badge{display:inline-block;margin-left:8px;padding:1px 9px;border:1px solid currentColor;border-radius:999px;background:transparent;font-size:.8em;opacity:.75;white-space:nowrap}
