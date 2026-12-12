@@ -3351,6 +3351,12 @@ _sitemap_urls = [("https://guihailu.github.io/", _latest_date, "weekly", "1.0"),
 for _y in sorted(_pages, key=lambda y: (y == "NODATE", -int(y) if re.fullmatch(r"20\d{2}", str(y)) else 0)):
     _fn = _page_for_year(_y)
     _sitemap_urls.append((("https://guihailu.github.io/" + _fn), _page_lastmod(_pages[_y]), "monthly", "0.8"))
+# p83: 板块/主题/新人/切片页一并入 sitemap（此前只有首页+全部+年份页，搜索引擎找不到板块入口）
+for _fn, _cf, _pr in [("board1.html", "weekly", "0.8"), ("board2.html", "weekly", "0.8"),
+                      ("board3.html", "weekly", "0.8"), ("board4.html", "weekly", "0.8"),
+                      ("topics.html", "weekly", "0.8"), ("newcomer.html", "monthly", "0.7"),
+                      ("clips.html", "weekly", "0.7"), ("vibe.html", "monthly", "0.6")]:
+    _sitemap_urls.append((("https://guihailu.github.io/" + _fn), _latest_date, _cf, _pr))
 _sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for _loc, _lm, _cf, _pr in _sitemap_urls:
