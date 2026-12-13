@@ -142,7 +142,8 @@ for eid,e in entries.items():
 missing=[eid for eid in entries if eid not in board_map]
 assert not missing,'board_map missing entries: '+str(missing)
 extra=[eid for eid in board_map if eid not in entries]
-assert not extra,'board_map has unknown entries: '+str(extra)
+# p84: board_map 可领先源稿（活站手术版新篇先登记板块、guihailu.md 后同步），多出只警告不拦构建；缺失仍硬拦。
+if extra:print('WARN board_map ahead of source entries:',extra)
 # 入门先读路线（p32，用户 2026-11-18 13:39 核准选篇）：每板块 10 篇，顺序即核准清单顺序，勿改。
 ROUTE_MAP={1:['ghl-000018','ghl-000022','ghl-000020','ghl-000021','ghl-000005','ghl-000030','ghl-000028','ghl-000059','ghl-000060','ghl-000033'],
 2:['ghl-000031','ghl-000106','ghl-000070','ghl-000088','ghl-000091','ghl-000087','ghl-000071','ghl-000089','ghl-000072','ghl-000050'],
@@ -592,7 +593,7 @@ def shell(title,body,home=False,sutra=None):
  f'<footer><div class="foot-orn"><i></i>'+_LOTUS_CC+'<i></i></div>'+f'<div class="footwm" aria-hidden="true"><img src="{TITLE_GUIHAI}" alt="" width="220" loading="lazy"></div><div class="flinks"><a href="'+LARK+'" target="_blank" rel="noopener">📿 归海录 · Lark 源文档</a></div>归海录 · 志远行空公开分享整理'+('' if not home else '<div class="foot-echo">本站在海外发布</div>')+'</footer>'
  '<button id="to-top" type="button" aria-label="回到顶部" hidden>↑ 顶部</button>'
  '<dialog id="reader"><button id="close" type="button">关闭阅读 ×</button><h2 id="reader-title"></h2><div id="reader-body"></div><p class="src">这里是故事梗概，完整原文在资料库里。</p></dialog>'
- '<script src="reading.js?v=20261211p82"></script></body></html>')
+ '<script src="reading.js?v=20261213p84"></script></body></html>')
 def alist_rows(es):
  rows=''
  for e in es:
@@ -869,7 +870,7 @@ document.querySelectorAll('[data-vibe]').forEach(ch=>{
 });
 /* p75 加载瘦身（清单⑤）：reading_search.json 全站只取一次——搜索/续读/收藏/最近看过共用同一 Promise 与同一版本号，此前四个不同 ?v= 各抓一份 106KB。 */
 var __ghlSearchPromise=null;
-function __ghlSearchData(){if(!__ghlSearchPromise){__ghlSearchPromise=fetch('reading_search.json?v=20261211p80').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).catch(function(e){__ghlSearchPromise=null;throw e})}return __ghlSearchPromise}
+function __ghlSearchData(){if(!__ghlSearchPromise){__ghlSearchPromise=fetch('reading_search.json?v=20261213p84').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).catch(function(e){__ghlSearchPromise=null;throw e})}return __ghlSearchPromise}
 const sForm=document.getElementById('search-form'),sInput=document.getElementById('search-input'),sBox=document.getElementById('search-results');
 function ensureSearch(){if(SEARCH)return Promise.resolve(SEARCH);if(!searchPromise){searchPromise=__ghlSearchData().then(d=>{SEARCH=d;return d}).catch(()=>{SEARCH=[];return SEARCH})}return searchPromise}
 function hlText(el,text,q){
