@@ -5,7 +5,7 @@ import re, pathlib, subprocess, sys, json, hashlib, html as _html, urllib.parse
 from guide_data import GUIDE, ALIASES
 
 _ENTRY_VIDEO = {'ghl-000018': 'li_zfTRp690', 'ghl-000004': 'jvRbI_nnxxM',
-                'ghl-000022': 'boVkmwiauS4', 'ghl-000026': 'q6wj4WzT1XE', 'ghl-000128': 'e8T5J5oYjlM'}  # 与 build_reading_front 的 VIDEO_MAP 保持一致  # 问题入口数据（10-17 施工窗 2）
+                'ghl-000022': 'boVkmwiauS4', 'ghl-000026': 'q6wj4WzT1XE'}  # 与 build_reading_front 的 VIDEO_MAP 保持一致  # 问题入口数据（10-17 施工窗 2）
 
 HERE = pathlib.Path(__file__).parent
 SRC = HERE / "guihailu.md"
@@ -2352,22 +2352,6 @@ document.querySelectorAll('.video-play').forEach(function(button){
  });
 });
 
-// 文章内嵌视频（evideo）：点击后再加载 YouTube iframe，未点击不请求播放器
-document.querySelectorAll('.evideo-play').forEach(function(button){
- button.addEventListener('click',function(){
-  var id=button.getAttribute('data-ev');
-  if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;
-  var frame=document.createElement('iframe');
-  frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1';
-  frame.title=button.getAttribute('aria-label')||'播放本篇视频';
-  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-  frame.allowFullscreen=true;
-  frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.style.cssText='width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;background:#0a141f';
-  button.replaceWith(frame);
- });
-});
-
 // Play the full source in the same card, with an explicit return to the clip.
 document.querySelectorAll('.source-video-play').forEach(function(link){
  link.addEventListener('click',function(event){
@@ -2909,7 +2893,7 @@ def _render_page(page_name, page_title, page_desc, body, *, compact=False, inlin
         globals_tag = ''
     else:
         css_tag = '<link rel="stylesheet" href="style.v5.css?v=20261211p80">'
-        js_tag = '<script src="main.v5.js?v=20261214p88" defer></script>'
+        js_tag = '<script src="main.v5.js?v=20261214p89" defer></script>'
         dl_tag = '<a class="fbtn" href="归海录_离线版.html" download>📥 离线版下载</a>'
         globals_tag = ('<script>window.__GHL_PAGE__=' + json.dumps(page_name, ensure_ascii=False) +
                        ';window.__GHL_IDPAGE__=' + _idpage_json +
