@@ -1,5 +1,5 @@
 {
-  "generated": "942ee62446cd",
+  "generated": "49f04d655be0",
   "count": 128,
   "shared": "search_shared.json",
   "shards": [
@@ -7,7 +7,7 @@
       "file": "search_index_2026.json",
       "page": "2026.html",
       "count": 13,
-      "bytes": 417786
+      "bytes": 417935
     },
     {
       "file": "search_index_2026_2.json",
