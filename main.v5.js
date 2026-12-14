@@ -16,6 +16,22 @@ document.querySelectorAll('.video-play').forEach(function(button){
  });
 });
 
+// 文章内嵌视频（evideo）：点击后再加载 YouTube iframe，未点击不请求播放器
+document.querySelectorAll('.evideo-play').forEach(function(button){
+ button.addEventListener('click',function(){
+  var id=button.getAttribute('data-ev');
+  if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;
+  var frame=document.createElement('iframe');
+  frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1';
+  frame.title=button.getAttribute('aria-label')||'播放本篇视频';
+  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.allowFullscreen=true;
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.style.cssText='width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;background:#0a141f';
+  button.replaceWith(frame);
+ });
+});
+
 // Play the full source in the same card, with an explicit return to the clip.
 document.querySelectorAll('.source-video-play').forEach(function(link){
  link.addEventListener('click',function(event){
