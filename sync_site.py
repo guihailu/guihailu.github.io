@@ -104,7 +104,7 @@ except SystemExit:
         raise
 
 # 1) 导出 Lark 文档（2026-12-07：qinglai profile 已缺失，切回主号 cli_aaa84e58c578de15）
-run(["lark-cli", "--profile", "cli_aaa84e58c578de15", "drive", "+export", "--url", DOC_URL,
+run(["lark-cli", "--profile", "qinglai", "drive", "+export", "--url", DOC_URL,
      "--file-extension", "markdown", "--file-name", "guihailu.md", "--overwrite"], env=env)
 # 2) 构建
 run([sys.executable, "build_site.py"], env=env)

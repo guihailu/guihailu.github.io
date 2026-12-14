@@ -1,49 +1,49 @@
 {
-  "generated": "bf6588657a96",
-  "count": 127,
+  "generated": "942ee62446cd",
+  "count": 128,
   "shared": "search_shared.json",
   "shards": [
     {
       "file": "search_index_2026.json",
       "page": "2026.html",
-      "count": 14,
-      "bytes": 418566
+      "count": 13,
+      "bytes": 417786
     },
     {
       "file": "search_index_2026_2.json",
       "page": "2026.html",
-      "count": 32,
-      "bytes": 404320
+      "count": 26,
+      "bytes": 408017
     },
     {
       "file": "search_index_2026_3.json",
       "page": "2026.html",
-      "count": 7,
-      "bytes": 50001
+      "count": 15,
+      "bytes": 121586
     },
     {
       "file": "search_index_2025.json",
       "page": "2025.html",
       "count": 12,
-      "bytes": 204461
+      "bytes": 204523
     },
     {
       "file": "search_index_2024.json",
       "page": "2024.html",
       "count": 21,
-      "bytes": 267613
+      "bytes": 267768
     },
     {
       "file": "search_index_undated.json",
       "page": "undated.html",
       "count": 31,
-      "bytes": 403417
+      "bytes": 403603
     },
     {
       "file": "search_index_undated_2.json",
       "page": "undated.html",
       "count": 10,
-      "bytes": 334932
+      "bytes": 334994
     }
   ]
 }
