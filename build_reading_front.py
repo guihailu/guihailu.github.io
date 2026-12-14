@@ -554,6 +554,12 @@ header.hidden + #theme-toggle{transform:translateY(-90px);opacity:0;pointer-even
   .hero .bg,.hero .rays,.hero .dust,.hero::before{-webkit-mask-image:linear-gradient(180deg,#000 90%,transparent 99.5%);mask-image:linear-gradient(180deg,#000 90%,transparent 99.5%)}
 }
 '''
+css+='''
+/* p86 topics 混排徽标+入口：与展开/收起同套（透明底+currentColor描边+999圆角） */
+.alist .mixrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:5px}
+.alist .mixbadge{display:inline-block;padding:1px 9px;border:1px solid currentColor;border-radius:999px;background:transparent;font-size:11.5px;opacity:.75;white-space:nowrap}
+.alist .mixchip{display:inline-block;padding:2px 12px;border:1px solid currentColor;border-radius:999px;background:transparent;font-size:12px;cursor:pointer;white-space:nowrap}
+'''
 (out/'reading.css').write_text(css,encoding='utf-8')
 def article_href(article_id):
  e=entries.get(article_id)
@@ -584,7 +590,7 @@ def shell(title,body,home=False,sutra=None):
  f'<meta property="og:type" content="website"><meta property="og:site_name" content="归海录"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{SITEDESC.format(n=len(entries))}">'
  +seo+
  '<script>try{var t=localStorage.getItem(\'ghl_theme\');if(t===\'dark\')document.documentElement.classList.add(\'dark\');else if(t===\'sepia\')document.documentElement.classList.add(\'sepia\');else if(!t&&window.matchMedia(\'(prefers-color-scheme: dark)\').matches)document.documentElement.classList.add(\'dark\')}catch(e){}</script>'
- '<link rel="stylesheet" href="reading.css?v=20261211p82">'+analytics_head()+'</head><body>'
+ '<link rel="stylesheet" href="reading.css?v=20261214p86">'+analytics_head()+'</head><body>'
  +(sutra_bg(sutra) if sutra else '')+
  f'<header><a class="brand" href="index.html" aria-label="归海录 首页"><img class="bimg1" src="{TITLE_GUIHAI}" alt="归海录">'
  f'<img class="bimg2" src="{TITLE_SUB}" alt="志远行空·讲课整理">'+('' if home else '<span class="overseas-mark">海外发布</span>')+'</a>'
@@ -594,12 +600,24 @@ def shell(title,body,home=False,sutra=None):
  '<button id="to-top" type="button" aria-label="回到顶部" hidden>↑ 顶部</button>'
  '<dialog id="reader"><button id="close" type="button">关闭阅读 ×</button><h2 id="reader-title"></h2><div id="reader-body"></div><p class="src">这里是故事梗概，完整原文在资料库里。</p></dialog>'
  '<script src="reading.js?v=20261213p84"></script></body></html>')
-def alist_rows(es):
+# p86 topics 混排媒体映射（与 main.v5.js p71 M 同源：[视频id, o原音/t朗读]）
+MEDIA={"ghl-000001":["MYvtQoh1RwU","o"],"ghl-000002":["0V8OzZVaX_c","o"],"ghl-000003":["oodtyxwu8Go","o"],"ghl-000004":["j-e46RH8LGk","o"],"ghl-000005":["gLwxKXvXQws","o"],"ghl-000006":["xHdYJWUKCw8","o"],"ghl-000007":["Qd9ul3e5-os","o"],"ghl-000008":["Ao-W1XvKz1c","o"],"ghl-000009":["_dKa5E6qq0Q","o"],"ghl-000011":["gFXCnoNw6BA","o"],"ghl-000012":["","t"],"ghl-000013":["xvRbE16qPY8","o"],"ghl-000014":["FtAhiJdn9TQ","o"],"ghl-000015":["t7FUyb43x_M","o"],"ghl-000016":["","t"],"ghl-000017":["e20PrGr1pgk","o"],"ghl-000018":["KwmuMHqPjn8","o"],"ghl-000019":["H3nK8JGzL9M","o"],"ghl-000020":["iXIYN3CbFlM","o"],"ghl-000021":["diXg7WX2K3o","o"],"ghl-000022":["","t"],"ghl-000023":["","t"],"ghl-000024":["","t"],"ghl-000025":["","t"],"ghl-000026":["","t"],"ghl-000027":["qgRiZrp1VQM","o"],"ghl-000028":["kvfj6CElqlU","o"],"ghl-000029":["ucmQoIkw4rE","o"],"ghl-000030":["PNAEQyRmvJs","o"],"ghl-000031":["MyWzroX5jN4","o"],"ghl-000032":["XzNdn3wjAM0","o"],"ghl-000033":["AdbCVWVqGD4","o"],"ghl-000034":["ZBOxZFOXOAQ","o"],"ghl-000035":["R917BzrEeNQ","o"],"ghl-000036":["","t"],"ghl-000037":["BSzOnhRT8u4","o"],"ghl-000038":["xgSOBLgX2LI","o"],"ghl-000039":["","t"],"ghl-000044":["wk7XhVi43hA","o"],"ghl-000045":["UvKZxKs8vbg","o"],"ghl-000046":["RPyT1WYxhX8","o"],"ghl-000047":["","t"],"ghl-000048":["","t"],"ghl-000049":["","t"],"ghl-000050":["","t"],"ghl-000051":["vT7D46KLEm0","o"],"ghl-000053":["","t"],"ghl-000054":["","t"],"ghl-000055":["rpkxMau0c_8","o"],"ghl-000056":["nmsKG09zDDI","o"],"ghl-000058":["","t"],"ghl-000059":["","t"],"ghl-000060":["","t"],"ghl-000061":["","t"],"ghl-000062":["","t"],"ghl-000063":["","t"],"ghl-000067":["AOh1DKV0DVo","o"],"ghl-000068":["7I8kx-lNqAg","o"],"ghl-000069":["WL5QpvANQj4","o"],"ghl-000070":["LRcvWenpnNk","o"],"ghl-000071":["SGoy7PJOfv8","o"],"ghl-000073":["yP89fquF_oA","o"],"ghl-000074":["LoT1VDKD64k","o"],"ghl-000075":["lDp0i0r8dm8","o"],"ghl-000076":["tHXRYYDDubw","o"],"ghl-000077":["vPjEO3YI_TQ","o"],"ghl-000078":["-ZauO2yGaCc","o"],"ghl-000079":["v3plaR7rzKY","o"],"ghl-000080":["7aTU7SKxAMw","o"],"ghl-000081":["3Qyy_azhfP4","o"],"ghl-000082":["BsylJIw5YV4","o"],"ghl-000083":["QtungZDBzRc","o"],"ghl-000084":["c8jU5hiNtf4","o"],"ghl-000085":["TPAdRuRyuv8","o"],"ghl-000086":["lojbnsVUl20","o"],"ghl-000087":["vrtMdOQF7xY","o"],"ghl-000088":["tFGJ2gKQeng","o"],"ghl-000089":["FkvFbabvrsQ","o"],"ghl-000090":["uqBZMS_0P-I","o"],"ghl-000091":["dNZUQS_nK1U","o"],"ghl-000092":["c-uG7bx6zu0","o"],"ghl-000093":["kBRduupmdmI","o"],"ghl-000094":["byssCfXa4Y0","o"],"ghl-000095":["xYqjsCfPfSQ","o"],"ghl-000096":["wnNwo4zNnQU","o"],"ghl-000097":["H7aRGi6lRj8","o"],"ghl-000098":["oVsZgyojhmk","o"],"ghl-000099":["PYb92OZjfTI","o"],"ghl-000100":["WJzShzUYRlk","o"],"ghl-000101":["HzqWfYU_itQ","o"],"ghl-000102":["Y0QE2a6p6CI","o"],"ghl-000103":["8y_KBC49ND0","o"],"ghl-000104":["lwqzgzG3MXE","o"],"ghl-000105":["mooU3r_zFpQ","o"],"ghl-000106":["q7YjiSHoWsA","o"],"ghl-000107":["esEFAfuTEIc","o"],"ghl-000108":["bGq34rC8JYU","o"],"ghl-000109":["oEbRfVs-bdI","o"],"ghl-000110":["7fk-qa2Md6A","o"],"ghl-000111":["LOutE_kILEE","o"],"ghl-000112":["eN4DXMjEL80","o"],"ghl-000113":["t1DZXmSCrwc","o"],"ghl-000114":["aYGgmaRIrNk","o"],"ghl-000115":["AvdxQoFkU2Y","o"],"ghl-000116":["q9aQ6A9daZo","o"],"ghl-000117":["KZHUhaGU1r0","o"],"ghl-000118":["ihDmV6urooE","o"],"ghl-000120":["nH8SIOFS06k","o"],"ghl-000122":["k1NJDMpE4zg","o"],"ghl-000123":["yS_JJtXqLas","o"],"ghl-000124":["aQ26r5rQw0Y","o"],"ghl-000125":["q2C8r1y0usA","o"],"ghl-000126":["3p15UhbFH2U","o"],"ghl-000127":["v3dKR_XRJH0","o"],"ghl-000128":["e8T5J5oYjlM","o"]}
+R2A='https://pub-b829187d2f4144bf9b42b746b99805b6.r2.dev/'
+def mixrow(eid):
+ if eid not in MEDIA:return ''
+ vid,typ=MEDIA[eid]
+ badge='有视频 · 可听' if vid else '可听'
+ audio=R2A+eid+('.mp3' if typ=='o' else '_tts.mp3')
+ h=f'<span class="mixrow"><span class="mixbadge">{badge}</span>'
+ h+=f'<span class="mixchip" role="link" tabindex="0" data-open="{audio}">▶ 听音频</span>'
+ if vid:h+=f'<span class="mixchip" role="link" tabindex="0" data-open="https://www.youtube.com/watch?v={vid}">▶ 看视频</span>'
+ return h+'</span>'
+def alist_rows(es,mix=False):
  rows=''
  for e in es:
   meta_line=f'{esc(e["date"])}<br>约 {e["mins"]} 分钟' if e['date'] else f'约 {e["mins"]} 分钟'
   chip=('<span class="vchip" data-v="'+article_href(e["id"])+'-video" role="link" tabindex="0">▶ 有视频</span>') if 'video' in e else ''
-  rows+=f'<a href="{article_href(e["id"])}"><span class="tx"><span>{esc(e["title"])}{chip}</span><span class="hook">{esc(e["hook"])}</span></span><span class="d">{meta_line}</span></a>'
+  rows+=f'<a href="{article_href(e["id"])}"><span class="tx"><span>{esc(e["title"])}{chip}</span><span class="hook">{esc(e["hook"])}</span>{mixrow(e["id"]) if mix else ""}</span><span class="d">{meta_line}</span></a>'
  return rows
 def rotator(start):
  return (f'<div data-rot data-start="{start}"><div class="lab">故事案例 · 一则接一则随机播</div>'
@@ -739,7 +757,7 @@ def concept_section():
  for c in CONCEPTS:
   es=[entries[i] for i in c['ids']]
   blocks+=(f'<h3 class="concept-h">{c["name"]}</h3><p class="concept-note">{c["note"]}</p>'
-  f'<div class="alist">{alist_rows(es)}</div>')
+  f'<div class="alist">{alist_rows(es,mix=True)}</div>')
  return (f'<section class="topic"><h2>核心概念</h2><p class="tdesc"><span class="nb">不知道自己的问题怎么问，</span><span class="nb">先从概念逛进去：</span><span class="nb">每个概念只给三篇，点开就是完整原文。</span></p>'
   f'{blocks}</section>')
 def topics_page():
@@ -748,12 +766,12 @@ def topics_page():
   es=problem_entries(p)
   _a,_b=p['desc'].split('，',1)
   secs+=(f'<section class="topic"><h2>{p["name"]}</h2><p class="tdesc"><span class="nb">{_a}，</span><span class="nb">{_b}</span><span class="nb">这一类共选出 {len(es)} 篇，先读靠前的几篇。</span></p>'
-  f'<div class="alist">{alist_rows(es)}</div></section>')
+  f'<div class="alist">{alist_rows(es,mix=True)}</div></section>')
  body=('<section class="board-hero"><span class="tag">资料库</span><h1 class="topics-h1">按问题找</h1>'
  '<p><span class="nb">不用先弄懂四部是什么。</span><span class="nb">带着你现在最头疼的问题来，</span><span class="nb">从下面挑一篇开始读，就是入口。</span></p></section>'
  f'<main class="board-main">{concept_section()}{secs}'
  '<p style="margin-top:26px"><a class="more" href="index.html">← 回到首页</a> <a class="more" href="all.html">完整资料库 →</a></p></main>')
- return shell('归海录 · 按问题找',body,sutra='topics')
+ return shell('归海录 · 按问题找',body+"<script>/* p86 topics 混排入口 */document.addEventListener('click',function(e){var c=e.target.closest?e.target.closest('.mixchip[data-open]'):null;if(c){e.preventDefault();e.stopPropagation();window.open(c.getAttribute('data-open'),'_blank','noopener')}},true);document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var c=e.target.closest?e.target.closest('.mixchip[data-open]'):null;if(c){e.preventDefault();window.open(c.getAttribute('data-open'),'_blank','noopener')}});</script>",sutra='topics')
 search_entries=[]
 for e in sorted(entries.values(),key=lambda x:x['id']):
  t=' '.join(meta.get(e['id'],{}).get('text','').split())[:240]
