@@ -306,3 +306,8 @@ header.hidden + #theme-toggle{transform:translateY(-90px);opacity:0;pointer-even
   .scrollcue{margin-top:28px}
   .hero .bg,.hero .rays,.hero .dust,.hero::before{-webkit-mask-image:linear-gradient(180deg,#000 90%,transparent 99.5%);mask-image:linear-gradient(180deg,#000 90%,transparent 99.5%)}
 }
+
+/* p86 topics 混排徽标+入口：与展开/收起同套（透明底+currentColor描边+999圆角） */
+.alist .mixrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:5px}
+.alist .mixbadge{display:inline-block;padding:1px 9px;border:1px solid currentColor;border-radius:999px;background:transparent;font-size:11.5px;opacity:.75;white-space:nowrap}
+.alist .mixchip{display:inline-block;padding:2px 12px;border:1px solid currentColor;border-radius:999px;background:transparent;font-size:12px;cursor:pointer;white-space:nowrap}
