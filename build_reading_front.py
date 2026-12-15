@@ -799,7 +799,7 @@ _prog_rows=''.join(
  f'<div class="readprog-row" data-board="{b["n"]}"><span class="readprog-name">{b["name"]}</span><span class="readprog-bar"><i style="width:0%"></i></span><span class="readprog-count">0/{len(board_entries(b["n"]))}</span></div>'
  for b in BOARDS)
 readprog=(f'<section class="readprog" id="readprog" aria-label="阅读进度"><p class="readprog-total">你已读过 <b id="readprog-n">0</b> / {total} 篇</p><div class="readprog-rows">{_prog_rows}</div></section>')
-intro=('<section class="intro reveal"><p class="lede">不用从头读起。先挑一部顺眼的，<br>读一则故事、听一段原声，觉得对味，再往深处走。</p>'
+intro=('<section class="intro reveal" id="firsttime"><p class="lede">不用从头读起。先挑一部顺眼的，<br>读一则故事、听一段原声，觉得对味，再往深处走。</p>'
  +readprog+
  '<form class="searchbar" id="search-form"><input id="search-input" type="search" placeholder="搜一搜：天眼、烧纸、轮回…" aria-label="搜索站内文章" autocomplete="off" aria-expanded="false" aria-controls="search-sugg"><button type="submit">搜索</button><div class="sugg" id="search-sugg" role="listbox" aria-label="搜索建议" hidden></div></form><div class="qchips"><span class="qchips-lab">点一下就搜：</span><button type="button" data-q="天眼">天眼</button><button type="button" data-q="烧纸">烧纸</button><button type="button" data-q="福报">福报</button><button type="button" data-q="轮回">轮回</button><button type="button" data-q="改命">改命</button><button type="button" data-q="怎么看人">怎么看人</button></div>'
  '<div class="sresults" id="search-results"></div></section>')

@@ -2739,8 +2739,27 @@ def _norm_extra(s):
             off += 1
     return out
 
+def _strip_player_divs(s):
+    # p90: 播放器/媒体条是界面层，不进检索正文与 feed 摘要（此前摘要以「歸海錄 文章朗读 0:00…」开头）
+    for cls in ('tts-player', 'media-bar'):
+        while True:
+            m = re.search(r'<div class="' + cls + r'[^"]*"[^>]*>', s)
+            if not m:
+                break
+            depth, i = 0, m.start()
+            for t in re.finditer(r'</?div\b[^>]*>', s[m.start():]):
+                depth += -1 if t.group(0).startswith('</') else 1
+                if depth == 0:
+                    i = m.start() + t.end()
+                    break
+            else:
+                break
+            s = s[:m.start()] + ' ' + s[i:]
+    return s
+
 def _plain(s):
-    s = re.sub(r'<wbr\s*/?>', '', s or '')
+    s = _strip_player_divs(s or '')
+    s = re.sub(r'<wbr\s*/?>', '', s)
     s = re.sub(r'<span class="nb">(.*?)</span>', r'\1', s, flags=re.S)
     # p35 术语小卡：.gterm 只是一层点开标记，剥标记时须无缝拼回（同 .nb 口径），
     # 否则通用「标签换空格」会在词两侧各插一个空格，改写检索摘要／feed 摘要。
