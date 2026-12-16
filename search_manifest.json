@@ -7,13 +7,13 @@
       "file": "search_index_2026.json",
       "page": "2026.html",
       "count": 13,
-      "bytes": 417935
+      "bytes": 417626
     },
     {
       "file": "search_index_2026_2.json",
       "page": "2026.html",
       "count": 26,
-      "bytes": 408017
+      "bytes": 407614
     },
     {
       "file": "search_index_2026_3.json",
@@ -25,25 +25,25 @@
       "file": "search_index_2025.json",
       "page": "2025.html",
       "count": 12,
-      "bytes": 204523
+      "bytes": 204285
     },
     {
       "file": "search_index_2024.json",
       "page": "2024.html",
       "count": 21,
-      "bytes": 267768
+      "bytes": 267173
     },
     {
       "file": "search_index_undated.json",
       "page": "undated.html",
       "count": 31,
-      "bytes": 403603
+      "bytes": 402889
     },
     {
       "file": "search_index_undated_2.json",
       "page": "undated.html",
       "count": 10,
-      "bytes": 334994
+      "bytes": 334756
     }
   ]
 }
