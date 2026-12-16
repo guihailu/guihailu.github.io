@@ -2741,7 +2741,7 @@ def _norm_extra(s):
 
 def _strip_player_divs(s):
     # p90: 播放器/媒体条是界面层，不进检索正文与 feed 摘要（此前摘要以「歸海錄 文章朗读 0:00…」开头）
-    for cls in ('tts-player', 'media-bar'):
+    for cls in ('tts-player', 'media-bar', 'evideo'):  # p91 加 evideo：内嵌视频条同为界面层
         while True:
             m = re.search(r'<div class="' + cls + r'[^"]*"[^>]*>', s)
             if not m:
@@ -2767,7 +2767,11 @@ def _plain(s):
     s = re.sub(r'<[^>]+>', ' ', s)
     s = (s.replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>')
            .replace('&quot;', '"').replace('&#39;', "'"))
-    return re.sub(r'\s+', ' ', s).strip()
+    s = re.sub(r'\s+', ' ', s).strip()
+    # p91 兜底：播放器/内嵌视频条文字若以纯文本形态残留（旧分片），剥掉前缀再进检索/feed
+    s = re.sub(r'^歸海錄 文章(?:朗读|原音) 0:00 / --:-- (?:声音 女声 男声 )?倍速 0\.75× 1× 1\.25× 1\.5× 2× 当前： (?:女声 · )?1\.25× ', '', s)
+    s = re.sub(r'^▶ 播放本篇视频 看不了内嵌播放？ 在 YouTube 打开 ↗ ', '', s)
+    return s
 
 _shards_json = "[]"
 try:
