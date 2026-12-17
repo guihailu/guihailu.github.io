@@ -2916,7 +2916,7 @@ def _render_page(page_name, page_title, page_desc, body, *, compact=False, inlin
         globals_tag = ''
     else:
         css_tag = '<link rel="stylesheet" href="style.v5.css?v=20261211p80">'
-        js_tag = '<script src="main.v5.js?v=20261214p89" defer></script>'
+        js_tag = '<script src="main.v5.js?v=20261217p92" defer></script>'
         dl_tag = '<a class="fbtn" href="归海录_离线版.html" download>📥 离线版下载</a>'
         globals_tag = ('<script>window.__GHL_PAGE__=' + json.dumps(page_name, ensure_ascii=False) +
                        ';window.__GHL_IDPAGE__=' + _idpage_json +
