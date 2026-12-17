@@ -80,7 +80,7 @@ for p in sorted(src.glob('*.html')):
    u=urlsplit(a['href'])
    if u.scheme or u.netloc or not u.path:continue
    if u.path=='feedback.html':
-    a['href']='https://guihailu.github.io/'+a['href']
+    a['href']='https://oceanwards.com/'+a['href']
    elif u.path.startswith('media/'):
     asset=(src/unquote(u.path)).resolve()
     if not asset.is_relative_to(src.resolve()) or not asset.is_file():raise ValueError('Missing source asset: '+u.path)
@@ -571,16 +571,16 @@ _SUTRA_SRC={'board1':'如是我聞：一時，佛在舍衛國祇樹給孤獨園�
 assert (len(_SUTRA_SRC['board1']),len(_SUTRA_SRC['board2']),len(_SUTRA_SRC['board3']),len(_SUTRA_SRC['board4']),len(_SUTRA_SRC['topics']))==(86,186,140,180,2498)
 _SUTRA_TEXT={k:v*_sutra_math.ceil(4000/len(v)) for k,v in _SUTRA_SRC.items()}
 def sutra_bg(key): return '<!-- sutra-bg V1 --><div class="sutra-bg" aria-hidden="true">'+_SUTRA_TEXT[key]+'</div>'
-def shell(title,body,home=False,sutra=None):
+def shell(title,body,home=False,sutra=None,path=''):
  seo=''
- if home:
-  canonical='https://guihailu.github.io/'
+ if True:
+  canonical='https://oceanwards.com/'+path
   ld=json.dumps({'@context':'https://schema.org','@type':'WebSite','name':'归海录 · 志远行空','url':canonical,'description':'归海录：志远行空的公开分享与 YouTube 视频讲法合集','inLanguage':'zh-CN'},ensure_ascii=False)
   seo=('<link rel="canonical" href="'+canonical+'">'
        '<meta property="og:url" content="'+canonical+'">'
-       '<meta property="og:image" content="https://guihailu.github.io/cover.jpg">'
+       '<meta property="og:image" content="https://oceanwards.com/cover.jpg">'
        '<meta name="twitter:card" content="summary_large_image">'
-       '<script type="application/ld+json">'+ld+'</script>')
+       +(('<script type="application/ld+json">'+ld+'</script>') if home else ''))
  navp='' if home else 'index.html'
  nav=''.join(f'<a href="{navp}#part{b["n"]}" aria-label="{b["name"]}"><img class="navimg" src="{NAVTITLES[b["n"]]}" alt="{b["name"]}"></a>' for b in BOARDS)
  return ('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -714,7 +714,7 @@ def board_page(b):
  f'<p>本部共 {len(es)} 篇：有视频版的排在前面，其余按时间从新到旧，点开就是完整原文。</p></section>'+ORN_DIV+
  f'<main class="board-main"><div class="alist">{alist_rows(es)}</div>'+route_section(b)+
  '<p style="margin-top:26px"><a class="more" href="index.html">← 回到首页</a> <a class="more" href="all.html">完整资料库 →</a></p></main>')
- return shell(f'归海录 · {b["name"]}',body,sutra='board%d'%b['n'])
+ return shell(f'归海录 · {b["name"]}',body,sutra='board%d'%b['n'],path='board%d.html'%b['n'])
 PROBLEMS=[
  {'name':'钱和生意','desc':'赚钱、花钱、做生意栽过跟头，先看看这笔账在讲什么。','kw':['钱','财','生意','经商','创业','投资','股票','赚钱','老板','财富']},
  {'name':'工作和前途','desc':'换工作、考学、走仕途，卡住的时候先看清局势再动。','kw':['工作','职业','事业','跳槽','职场','上班','考试','高考','体制','当官','行业','转行','辞职','中年危机','适合干什么']},
@@ -771,7 +771,7 @@ def topics_page():
  '<p><span class="nb">不用先弄懂四部是什么。</span><span class="nb">带着你现在最头疼的问题来，</span><span class="nb">从下面挑一篇开始读，就是入口。</span></p></section>'
  f'<main class="board-main">{concept_section()}{secs}'
  '<p style="margin-top:26px"><a class="more" href="index.html">← 回到首页</a> <a class="more" href="all.html">完整资料库 →</a></p></main>')
- return shell('归海录 · 按问题找',body+"<script>/* p86 topics 混排入口 */document.addEventListener('click',function(e){var c=e.target.closest?e.target.closest('.mixchip[data-open]'):null;if(c){e.preventDefault();e.stopPropagation();window.open(c.getAttribute('data-open'),'_blank','noopener')}},true);document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var c=e.target.closest?e.target.closest('.mixchip[data-open]'):null;if(c){e.preventDefault();window.open(c.getAttribute('data-open'),'_blank','noopener')}});</script>",sutra='topics')
+ return shell('归海录 · 按问题找',body+"<script>/* p86 topics 混排入口 */document.addEventListener('click',function(e){var c=e.target.closest?e.target.closest('.mixchip[data-open]'):null;if(c){e.preventDefault();e.stopPropagation();window.open(c.getAttribute('data-open'),'_blank','noopener')}},true);document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var c=e.target.closest?e.target.closest('.mixchip[data-open]'):null;if(c){e.preventDefault();window.open(c.getAttribute('data-open'),'_blank','noopener')}});</script>",sutra='topics',path='topics.html')
 search_entries=[]
 for e in sorted(entries.values(),key=lambda x:x['id']):
  t=' '.join(meta.get(e['id'],{}).get('text','').split())
@@ -826,7 +826,7 @@ related=('<section class="board-hero"><span class="tag">知识大赏</span><h1>�
  '<main class="board-main"><div class="alist">'
  +''.join(f'<a href="{article_href(c["article_id"])}"><span>{esc(c["title"])}</span></a>' for c in vibes)
  +'</div><p style="margin-top:26px"><a class="more" href="index.html#part4">← 回到道法自然</a></p></main>')
-(out/'vibe.html').write_text(shell('归海录 · 人生观察相关阅读',related,sutra='vibe'),encoding='utf-8')
+(out/'vibe.html').write_text(shell('归海录 · 人生观察相关阅读',related,sutra='vibe',path='vibe.html'),encoding='utf-8')
 js='const cases='+json.dumps(cases,ensure_ascii=False)+';\n'
 js+='let SEARCH=null;let searchPromise=null;\n'
 js+=r'''

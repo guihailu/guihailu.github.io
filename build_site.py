@@ -2923,7 +2923,7 @@ def _render_page(page_name, page_title, page_desc, body, *, compact=False, inlin
                        ';window.__GHL_SHARDS__=' + _shards_json + ';</script>')
     _t = _html.escape(page_title, quote=True)
     _d = _html.escape(page_desc, quote=True)
-    _base = "https://guihailu.github.io/"
+    _base = "https://oceanwards.com/"
     if page_name == "index.html":
         _canonical = _base
     elif page_name in ("404.html", "归海录_离线版.html"):
@@ -2970,14 +2970,14 @@ def _render_page(page_name, page_title, page_desc, body, *, compact=False, inlin
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="归海录 · 志远行空">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://guihailu.github.io/cover.jpg">
+<meta property="og:image" content="https://oceanwards.com/cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="450">
 <meta property="og:image:alt" content="归海录 · 志远行空">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{_t}">
 <meta name="twitter:description" content="{_d}">
-<meta name="twitter:image" content="https://guihailu.github.io/cover.jpg">
+<meta name="twitter:image" content="https://oceanwards.com/cover.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="manifest" href="manifest.json">
@@ -3163,7 +3163,7 @@ _YEAR_NOTES = {
 def _cat_item_html(_e):
     _date = _e['date'] or '未编年'
     _href = _e['page'] + '#' + _e['id']
-    _link = 'https://guihailu.github.io/' + _href
+    _link = 'https://oceanwards.com/' + _href
     _search = _html.escape((_e['title'] + ' ' + _e['series'] + ' ' + _date).lower(), quote=True)
     return (
         '<div class="cat-item" data-year="' + _e['year'] + '" data-series="' + _html.escape(_e['series'], quote=True) +
@@ -3332,7 +3332,7 @@ try:
                  if p.suffix.lower() in {'.png', '.jpg', '.jpeg', '.webp', '.gif'}]
         if len(_cand) == 1:
             _off = _off.replace('https://feishu.cn/file/' + _tok,
-                                'https://guihailu.github.io/media/' + _cand[0].name)
+                                'https://oceanwards.com/media/' + _cand[0].name)
             _resolved += 1
     (HERE / "归海录_离线版.html").write_text(_off, encoding="utf-8", newline="\n")
     print(f"OK: 归海录_离线版.html {(HERE/'归海录_离线版.html').stat().st_size} B | 在线图 {_resolved} 张")
@@ -3362,24 +3362,24 @@ _MANIFEST = {
 (HERE / "manifest.json").write_text(
     json.dumps(_MANIFEST, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 (HERE / "robots.txt").write_text(
-    "User-agent: *\nAllow: /\n\nSitemap: https://guihailu.github.io/sitemap.xml\n",
+    "User-agent: *\nAllow: /\n\nSitemap: https://oceanwards.com/sitemap.xml\n",
     encoding="utf-8", newline="\n")
 
 def _page_lastmod(items):
     ds = [e["date"] for e in items if re.fullmatch(r"20\d{2}-\d{2}-\d{2}", e.get("date") or "")]
     return max(ds) if ds else _latest_date
 
-_sitemap_urls = [("https://guihailu.github.io/", _latest_date, "weekly", "1.0"),
-                 ("https://guihailu.github.io/all.html", _latest_date, "weekly", "0.9")]
+_sitemap_urls = [("https://oceanwards.com/", _latest_date, "weekly", "1.0"),
+                 ("https://oceanwards.com/all.html", _latest_date, "weekly", "0.9")]
 for _y in sorted(_pages, key=lambda y: (y == "NODATE", -int(y) if re.fullmatch(r"20\d{2}", str(y)) else 0)):
     _fn = _page_for_year(_y)
-    _sitemap_urls.append((("https://guihailu.github.io/" + _fn), _page_lastmod(_pages[_y]), "monthly", "0.8"))
+    _sitemap_urls.append((("https://oceanwards.com/" + _fn), _page_lastmod(_pages[_y]), "monthly", "0.8"))
 # p83: 板块/主题/新人/切片页一并入 sitemap（此前只有首页+全部+年份页，搜索引擎找不到板块入口）
 for _fn, _cf, _pr in [("board1.html", "weekly", "0.8"), ("board2.html", "weekly", "0.8"),
                       ("board3.html", "weekly", "0.8"), ("board4.html", "weekly", "0.8"),
                       ("topics.html", "weekly", "0.8"), ("newcomer.html", "monthly", "0.7"),
                       ("clips.html", "weekly", "0.7"), ("vibe.html", "monthly", "0.6")]:
-    _sitemap_urls.append((("https://guihailu.github.io/" + _fn), _latest_date, _cf, _pr))
+    _sitemap_urls.append((("https://oceanwards.com/" + _fn), _latest_date, _cf, _pr))
 _sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for _loc, _lm, _cf, _pr in _sitemap_urls:
@@ -3455,7 +3455,7 @@ def _atom_dt(d):
 _feed_items = _entries[:20]
 _feed_entries = []
 for _e in _feed_items:
-    _url = f"https://guihailu.github.io/{_e['page']}#{_e['id']}"
+    _url = f"https://oceanwards.com/{_e['page']}#{_e['id']}"
     _bm = re.search(r'<div class="entry-body">(.*)$', _e['block'], re.S)
     _sum = _plain(_bm.group(1))[:180] if _bm else ""
     _feed_entries.append(
@@ -3468,9 +3468,9 @@ _feed = ('<?xml version="1.0" encoding="utf-8"?>\n'
          '<feed xmlns="http://www.w3.org/2005/Atom">\n'
          '<title>归海录 · 志远行空</title>\n'
          '<subtitle>' + _html.escape(_HOME_DESC) + '</subtitle>\n'
-         '<link href="https://guihailu.github.io/"/>\n'
-         '<link rel="self" href="https://guihailu.github.io/feed.xml"/>\n'
-         '<id>https://guihailu.github.io/</id>\n'
+         '<link href="https://oceanwards.com/"/>\n'
+         '<link rel="self" href="https://oceanwards.com/feed.xml"/>\n'
+         '<id>https://oceanwards.com/</id>\n'
          '<updated>' + _atom_dt(_latest_date) + '</updated>\n'
          '<author><name>志远行空</name></author>\n'
          + "\n".join(_feed_entries) + '\n</feed>\n')
