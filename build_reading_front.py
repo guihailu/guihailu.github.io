@@ -560,6 +560,12 @@ css+='''
 .alist .mixbadge{display:inline-block;padding:1px 9px;border:1px solid currentColor;border-radius:999px;background:transparent;font-size:11.5px;opacity:.75;white-space:nowrap}
 .alist .mixchip{display:inline-block;padding:2px 12px;border:1px solid currentColor;border-radius:999px;background:transparent;font-size:12px;cursor:pointer;white-space:nowrap}
 '''
+css+='''
+/* p94 阅读页跳到正文：与内容页 .skip 同款，键盘聚焦才现形，平时不可见 */
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip:focus{left:12px;top:12px;width:auto;height:auto;padding:9px 15px;background:var(--card);color:var(--gold2);border:1px solid var(--gold);border-radius:8px;z-index:9999;font-size:14px;text-decoration:none}
+main:focus{outline:none}
+'''
 (out/'reading.css').write_text(css,encoding='utf-8')
 def article_href(article_id):
  e=entries.get(article_id)
@@ -590,7 +596,8 @@ def shell(title,body,home=False,sutra=None,path=''):
  f'<meta property="og:type" content="website"><meta property="og:site_name" content="归海录"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{SITEDESC.format(n=len(entries))}">'
  +seo+
  '<script>try{var t=localStorage.getItem(\'ghl_theme\');if(t===\'dark\')document.documentElement.classList.add(\'dark\');else if(t===\'sepia\')document.documentElement.classList.add(\'sepia\');else if(!t&&window.matchMedia(\'(prefers-color-scheme: dark)\').matches)document.documentElement.classList.add(\'dark\')}catch(e){}</script>'
- '<link rel="stylesheet" href="reading.css?v=20261214p86">'+analytics_head()+'</head><body>'
+ '<link rel="stylesheet" href="reading.css?v=20261218p94">'+analytics_head()+'</head><body>'
+ +'<a class="skip" href="#main-content">跳到正文</a>'
  +(sutra_bg(sutra) if sutra else '')+
  f'<header><a class="brand" href="index.html" aria-label="归海录 首页"><img class="bimg1" src="{TITLE_GUIHAI}" alt="归海录">'
  f'<img class="bimg2" src="{TITLE_SUB}" alt="志远行空·讲课整理">'+('' if home else '<span class="overseas-mark">海外发布</span>')+'</a>'
@@ -712,7 +719,7 @@ def board_page(b):
  f'<picture><source media="(min-width:821px)" srcset="{b["banner"]}"><img class="board-art" src="{b["img"]}" alt="" loading="lazy"></picture>'
  f'<div class="plain">{b["plain"]}</div><p>{nb_segs(BOARD_DESC_SEGS[b["n"]])}</p>'
  f'<p>本部共 {len(es)} 篇：有视频版的排在前面，其余按时间从新到旧，点开就是完整原文。</p></section>'+ORN_DIV+
- f'<main class="board-main"><div class="alist">{alist_rows(es)}</div>'+route_section(b)+
+ f'<main class="board-main" id="main-content" tabindex="-1"><div class="alist">{alist_rows(es)}</div>'+route_section(b)+
  '<p style="margin-top:26px"><a class="more" href="index.html">← 回到首页</a> <a class="more" href="all.html">完整资料库 →</a></p></main>')
  return shell(f'归海录 · {b["name"]}',body,sutra='board%d'%b['n'],path='board%d.html'%b['n'])
 PROBLEMS=[
@@ -769,7 +776,7 @@ def topics_page():
   f'<div class="alist">{alist_rows(es,mix=True)}</div></section>')
  body=('<section class="board-hero"><span class="tag">资料库</span><h1 class="topics-h1">按问题找</h1>'
  '<p><span class="nb">不用先弄懂四部是什么。</span><span class="nb">带着你现在最头疼的问题来，</span><span class="nb">从下面挑一篇开始读，就是入口。</span></p></section>'
- f'<main class="board-main">{concept_section()}{secs}'
+ f'<main class="board-main" id="main-content" tabindex="-1">{concept_section()}{secs}'
  '<p style="margin-top:26px"><a class="more" href="index.html">← 回到首页</a> <a class="more" href="all.html">完整资料库 →</a></p></main>')
  return shell('归海录 · 按问题找',body+"<script>/* p86 topics 混排入口 */document.addEventListener('click',function(e){var c=e.target.closest?e.target.closest('.mixchip[data-open]'):null;if(c){e.preventDefault();e.stopPropagation();window.open(c.getAttribute('data-open'),'_blank','noopener')}},true);document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var c=e.target.closest?e.target.closest('.mixchip[data-open]'):null;if(c){e.preventDefault();window.open(c.getAttribute('data-open'),'_blank','noopener')}});</script>",sutra='topics',path='topics.html')
 search_entries=[]
@@ -816,14 +823,14 @@ library=(f'<section class="library reveal" id="library"><div><h2>完整资料库
  f'<a href="all.html"><b>全部文章</b><span>{total} 篇 · 全文搜索</span></a>'
  '<a href="topics.html" style="grid-column:1/-1"><b>按问题找</b><span>钱 · 工作 · 家人 · 身体 · 命运——按你带着来的问题选篇</span></a></div></section>')
 parts_html=''.join(part_section(b)+(part_divider(b) if i<3 else '') for i,b in enumerate(BOARDS))
-index_body=hero+'<main>'+intro+collection_section()+parts_html+ORN_DIV+library+'</main>'
+index_body=hero+'<main id="main-content" tabindex="-1">'+intro+collection_section()+parts_html+ORN_DIV+library+'</main>'
 (out/'index.html').write_text(shell('归海录 · 志远行空讲课整理',index_body,home=True,sutra='board1'),encoding='utf-8')
 for b in BOARDS:
  (out/f'board{b["n"]}.html').write_text(board_page(b),encoding='utf-8')
 (out/'topics.html').write_text(topics_page(),encoding='utf-8')
 (out/'domestic.html').write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=all.html"><title>归海录 · 完整资料库</title><p>正在进入<a href="all.html">完整资料库</a>…</p>',encoding='utf-8')
 related=('<section class="board-hero"><span class="tag">知识大赏</span><h1>换个角度看人生</h1><p><span class="nb">小动画对应的完整原文都在这里，</span><span class="nb">点开就是全文。</span></p></section>'
- '<main class="board-main"><div class="alist">'
+ '<main class="board-main" id="main-content" tabindex="-1"><div class="alist">'
  +''.join(f'<a href="{article_href(c["article_id"])}"><span>{esc(c["title"])}</span></a>' for c in vibes)
  +'</div><p style="margin-top:26px"><a class="more" href="index.html#part4">← 回到道法自然</a></p></main>')
 (out/'vibe.html').write_text(shell('归海录 · 人生观察相关阅读',related,sutra='vibe',path='vibe.html'),encoding='utf-8')
