@@ -311,3 +311,8 @@ header.hidden + #theme-toggle{transform:translateY(-90px);opacity:0;pointer-even
 .alist .mixrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:5px}
 .alist .mixbadge{display:inline-block;padding:1px 9px;border:1px solid currentColor;border-radius:999px;background:transparent;font-size:11.5px;opacity:.75;white-space:nowrap}
 .alist .mixchip{display:inline-block;padding:2px 12px;border:1px solid currentColor;border-radius:999px;background:transparent;font-size:12px;cursor:pointer;white-space:nowrap}
+
+/* p94 阅读页跳到正文：与内容页 .skip 同款，键盘聚焦才现形，平时不可见 */
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip:focus{left:12px;top:12px;width:auto;height:auto;padding:9px 15px;background:var(--card);color:var(--gold2);border:1px solid var(--gold);border-radius:8px;z-index:9999;font-size:14px;text-decoration:none}
+main:focus{outline:none}
