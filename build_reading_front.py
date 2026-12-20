@@ -577,6 +577,71 @@ _SUTRA_SRC={'board1':'如是我聞：一時，佛在舍衛國祇樹給孤獨園�
 assert (len(_SUTRA_SRC['board1']),len(_SUTRA_SRC['board2']),len(_SUTRA_SRC['board3']),len(_SUTRA_SRC['board4']),len(_SUTRA_SRC['topics']))==(86,186,140,180,2498)
 _SUTRA_TEXT={k:v*_sutra_math.ceil(4000/len(v)) for k,v in _SUTRA_SRC.items()}
 def sutra_bg(key): return '<!-- sutra-bg V1 --><div class="sutra-bg" aria-hidden="true">'+_SUTRA_TEXT[key]+'</div>'
+# p96: 给 <img> 补 width/height（本地图读文件头、ytimg 海报 480x360），浏览器据此预留宽高比、消除图片晚到时的版面跳动（CLS）
+import struct as _struct, base64 as _b64
+from pathlib import Path as _Path
+from urllib.parse import urlsplit as _urlsplit, unquote as _unquote
+def _img_size_bytes(d):
+    try:
+        if d[:8] == b'\x89PNG\r\n\x1a\n':
+            return _struct.unpack('>II', d[16:24])
+        if d[:6] in (b'GIF87a', b'GIF89a'):
+            return _struct.unpack('<HH', d[6:10])
+        if d[:4] == b'RIFF' and d[8:12] == b'WEBP':
+            t = d[12:16]
+            if t == b'VP8X':
+                return (int.from_bytes(d[24:27], 'little') + 1, int.from_bytes(d[27:30], 'little') + 1)
+            if t == b'VP8L':
+                b0, b1, b2, b3 = d[21], d[22], d[23], d[24]
+                return (((b1 & 0x3F) << 8 | b0) + 1, ((b3 & 0x0F) << 10 | b2 << 2 | b1 >> 6) + 1)
+            if t == b'VP8 ':
+                return (_struct.unpack('<H', d[26:28])[0] & 0x3FFF, _struct.unpack('<H', d[28:30])[0] & 0x3FFF)
+        if d[:2] == b'\xff\xd8':
+            i = 2
+            while i + 9 < len(d):
+                if d[i] != 0xFF:
+                    i += 1; continue
+                m = d[i + 1]
+                if m in (0xC0, 0xC1, 0xC2):
+                    h, w = _struct.unpack('>HH', d[i + 5:i + 9]); return (w, h)
+                i += 2 + _struct.unpack('>H', d[i + 2:i + 4])[0]
+    except Exception:
+        pass
+    return None
+_IMG_DIMS_CACHE = {}
+def _img_dims(page_html):
+    def repl(m):
+        tag = m.group(0)
+        if ' width=' in tag and ' height=' in tag:
+            return tag
+        sm = re.search(r'src="([^"]+)"', tag)
+        if not sm:
+            return tag
+        src = sm.group(1)
+        if src not in _IMG_DIMS_CACHE:
+            size = None
+            if 'i.ytimg.com' in src and 'hqdefault' in src:
+                size = (480, 360)
+            elif src.startswith('data:') and ';base64,' in src:
+                try:
+                    size = _img_size_bytes(_b64.b64decode(src.split(';base64,', 1)[1][:4096]))
+                except Exception:
+                    size = None
+            elif not src.startswith(('http://', 'https://')):
+                p = _Path(_unquote(_urlsplit(src).path))
+                if p.is_file():
+                    with open(p, 'rb') as fh:
+                        size = _img_size_bytes(fh.read(65536))
+            _IMG_DIMS_CACHE[src] = size
+        size = _IMG_DIMS_CACHE[src]
+        if not size:
+            return tag
+        wm = re.search(r' width="(\d+)"', tag)
+        if wm:
+            return tag[:-1] + ' height="%d">' % round(int(wm.group(1)) * size[1] / size[0])
+        return tag[:-1] + ' width="%d" height="%d">' % size
+    return re.sub(r'<img\b[^>]*>', repl, page_html)
+
 def shell(title,body,home=False,sutra=None,path=''):
  seo=''
  if True:
@@ -594,7 +659,7 @@ def shell(title,body,home=False,sutra=None,path=''):
        +(('<script type="application/ld+json">'+ld+'</script>') if home else ''))
  navp='' if home else 'index.html'
  nav=''.join(f'<a href="{navp}#part{b["n"]}" aria-label="{b["name"]}"><img class="navimg" src="{NAVTITLES[b["n"]]}" alt="{b["name"]}"></a>' for b in BOARDS)
- return ('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+ return _img_dims('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
  '<title>'+esc(title)+'</title>'
  f'<link rel="icon" type="image/png" href="{FAVICON}">'
  f'<meta name="description" content="{SITEDESC.format(n=len(entries))}">'
