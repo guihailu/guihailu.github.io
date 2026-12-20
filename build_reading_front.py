@@ -586,6 +586,11 @@ def shell(title,body,home=False,sutra=None,path=''):
        '<meta property="og:url" content="'+canonical+'">'
        '<meta property="og:image" content="https://oceanwards.com/cover.jpg">'
        '<meta name="twitter:card" content="summary_large_image">'
+       '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3ecd9">'
+       '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a141f">'
+       '<link rel="manifest" href="manifest.json">'
+       '<link rel="alternate" type="application/atom+xml" title="归海录" href="feed.xml">'
+       '<meta property="og:locale" content="zh_CN">'
        +(('<script type="application/ld+json">'+ld+'</script>') if home else ''))
  navp='' if home else 'index.html'
  nav=''.join(f'<a href="{navp}#part{b["n"]}" aria-label="{b["name"]}"><img class="navimg" src="{NAVTITLES[b["n"]]}" alt="{b["name"]}"></a>' for b in BOARDS)
