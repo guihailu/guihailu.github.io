@@ -316,3 +316,9 @@ header.hidden + #theme-toggle{transform:translateY(-90px);opacity:0;pointer-even
 .skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:9px 15px;background:var(--card);color:var(--gold2);border:1px solid var(--gold);border-radius:8px;z-index:9999;font-size:14px;text-decoration:none}
 main:focus{outline:none}
+
+/* p97 小点击目标达标：有视频签/故事按钮/混排签/视频外链高不足 24px，手机难点中；只加内边距不改配色字号 */
+.alist .vchip{padding:7px 10px}
+.rot-open{padding:6px 2px;min-height:32px}
+.alist .mixchip{padding:6px 12px}
+.vopen a{display:inline-block;padding:4px 0}
