@@ -566,6 +566,13 @@ css+='''
 .skip:focus{left:12px;top:12px;width:auto;height:auto;padding:9px 15px;background:var(--card);color:var(--gold2);border:1px solid var(--gold);border-radius:8px;z-index:9999;font-size:14px;text-decoration:none}
 main:focus{outline:none}
 '''
+css+='''
+/* p97 小点击目标达标：有视频签/故事按钮/混排签/视频外链高不足 24px，手机难点中；只加内边距不改配色字号 */
+.alist .vchip{padding:7px 10px}
+.rot-open{padding:6px 2px;min-height:32px}
+.alist .mixchip{padding:6px 12px}
+.vopen a{display:inline-block;padding:4px 0}
+'''
 (out/'reading.css').write_text(css,encoding='utf-8')
 def article_href(article_id):
  e=entries.get(article_id)
@@ -666,7 +673,7 @@ def shell(title,body,home=False,sutra=None,path=''):
  f'<meta property="og:type" content="website"><meta property="og:site_name" content="归海录"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{SITEDESC.format(n=len(entries))}">'
  +seo+
  '<script>try{var t=localStorage.getItem(\'ghl_theme\');if(t===\'dark\')document.documentElement.classList.add(\'dark\');else if(t===\'sepia\')document.documentElement.classList.add(\'sepia\');else if(!t&&window.matchMedia(\'(prefers-color-scheme: dark)\').matches)document.documentElement.classList.add(\'dark\')}catch(e){}</script>'
- '<link rel="stylesheet" href="reading.css?v=20261218p94">'+analytics_head()+'</head><body>'
+ '<link rel="stylesheet" href="reading.css?v=20261221p97">'+analytics_head()+'</head><body>'
  +'<a class="skip" href="#main-content">跳到正文</a>'
  +(sutra_bg(sutra) if sutra else '')+
  f'<header><a class="brand" href="index.html" aria-label="归海录 首页"><img class="bimg1" src="{TITLE_GUIHAI}" alt="归海录">'
