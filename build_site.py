@@ -3457,10 +3457,11 @@ _404_body = ('<div class="yearhead"><a class="back" href="index.html">← 返回
              '<h1>404</h1><p>这个页面不存在，或链接已失效。</p></div>'
              '<div class="intro"><p class="intro-copy">可以试试：<a href="index.html">首页</a>'
              ' · <a href="index.html#firsttime">从问题入口出发</a> · 用上方搜索找一篇。</p></div>')
-(HERE / "404.html").write_text(
-    _render_page("404.html", "页面不存在 · 归海录", "这个页面不存在，或链接已失效。",
-                 _404_body, compact=True, noindex=True),
-    encoding="utf-8", newline="\n")
+# A custom 404 may be served on any nested path. Keep in-page fragments local.
+_404_html = _render_page("404.html", "页面不存在 · 归海录", "这个页面不存在，或链接已失效。",
+                         _404_body, compact=True, noindex=True)
+_404_html = re.sub('(\\b(?:href|src)=")(?=[^/#][^":]*")', r'\g<1>/', _404_html)
+(HERE / "404.html").write_text(_404_html, encoding="utf-8", newline="\n")
 
 # 反馈页（A 方案：无后端、无第三方；复制模板后发微信/Lark）
 _FEEDBACK_BODY = '''<div class="yearhead"><a class="back" href="index.html">← 返回首页</a>
