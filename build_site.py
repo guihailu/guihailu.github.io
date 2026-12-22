@@ -2980,7 +2980,7 @@ def _render_page(page_name, page_title, page_desc, body, *, compact=False, inlin
         dl_tag = '<span class="fbtn">📥 本页即离线版</span>'
         globals_tag = ''
     else:
-        css_tag = '<link rel="stylesheet" href="style.v5.css?v=20261211p80">'
+        css_tag = '<link rel="stylesheet" href="style.v5.css?v=20261222p98">'
         js_tag = '<script src="main.v5.js?v=20261217p92" defer></script>'
         dl_tag = '<a class="fbtn" href="归海录_离线版.html" download>📥 离线版下载</a>'
         globals_tag = ('<script>window.__GHL_PAGE__=' + json.dumps(page_name, ensure_ascii=False) +
@@ -3200,6 +3200,13 @@ css += '''
 .tts-play::after{content:"";position:absolute;inset:-8px;border-radius:50%}
 .tts-player.is-loading .tts-play{opacity:.5}
 .tts-player.is-error .tts-play{opacity:.5}
+'''
+css += '''
+/* p98 内容页小点击目标达标：篇尾「看全部文章」/内嵌视频备用链/404 入口链只加内边距扩热区，不改配色字号 */
+.next-read-more a{display:inline-block;padding:6px 2px}
+.evideo-alt a{display:inline-block;padding:6px 2px}
+.intro-copy a{display:inline-block;padding:4px 2px}
+.fsgrp button{min-height:32px}
 '''
 js = js.replace("_READIDS_PLACEHOLDER_", json.dumps(sorted(e['id'] for e in _entries)), 1)
 (HERE / "main.v5.js").write_text(js, encoding="utf-8", newline="\n")
