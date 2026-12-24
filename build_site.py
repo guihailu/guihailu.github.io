@@ -811,7 +811,7 @@ def _tts_player_html(sid):
         '<button class="tts-speed" data-rate="2" type="button">2×</button>'
         '</div>'
         '<div class="tts-now">当前：<span class="tts-now-voice">女声</span> · <span class="tts-now-rate">1.25×</span></div>'
-        f'<audio preload="metadata" src="audio/{sid}_female.mp3"></audio>'
+        f'<audio preload="none" src="audio/{sid}_female.mp3"></audio>'
         '</div>')
 
 def wrap_entries(b):
