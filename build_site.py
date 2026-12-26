@@ -3026,7 +3026,8 @@ def _render_page(page_name, page_title, page_desc, body, *, compact=False, inlin
 <title>{_t}</title>
 <meta name="description" content="{_d}">
 <meta name="author" content="志远行空">
-<meta name="theme-color" content="#f3ecd9">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3ecd9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a141f">
 {_canon_tag}
 {_ogurl_tag}
 {_robots_tag}
