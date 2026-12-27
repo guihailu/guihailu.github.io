@@ -3060,7 +3060,7 @@ def _render_page(page_name, page_title, page_desc, body, *, compact=False, inlin
 <div id="progress"></div>
 {_sitebar()}
 {'' if page_name == 'index.html' else '<div class="searchbar" role="search"><div class="searchwrap"><input id="q" type="search" placeholder="搜索全文… 试试：怎么看人 / 烧纸 / 改命" autocomplete="off" aria-label="搜索全文" role="combobox" aria-autocomplete="list" aria-controls="qres" aria-expanded="false"><div id="qres" aria-live="polite" aria-label="搜索结果"></div><p class="search-hint">试试搜：<button type="button" class="qchip" data-q="修行">修行</button><button type="button" class="qchip" data-q="因果">因果</button><button type="button" class="qchip" data-q="福报">福报</button><button type="button" class="qchip" data-q="轮回">轮回</button><button type="button" class="qchip" data-q="孩子">孩子</button><button type="button" class="qchip" data-q="菩萨">菩萨</button></p></div></div>'}
-<div class="paper" id="main-content">
+<div class="paper" id="main-content" tabindex="-1">
 {body}
 </div>
 <footer>
