@@ -627,11 +627,11 @@ function playerHTML(label,src){
  +'<span class="tts-time"><span class="tts-cur">0:00</span> / <span class="tts-dur">--:--</span></span></div>'
  +(full?'<div class="tts-emblem"><div class="tts-buddha" aria-hidden="true"></div></div>':'')
  +'<div class="tts-row"><span class="tts-label">倍速</span>'
- +'<button class="tts-speed" data-rate="0.75" type="button">0.75×</button>'
- +'<button class="tts-speed" data-rate="1" type="button">1×</button>'
- +'<button class="tts-speed active" data-rate="1.25" type="button">1.25×</button>'
- +'<button class="tts-speed" data-rate="1.5" type="button">1.5×</button>'
- +'<button class="tts-speed" data-rate="2" type="button">2×</button></div>'
+ +'<button class="tts-speed" data-rate="0.75" type="button" aria-pressed="false">0.75×</button>'
+ +'<button class="tts-speed" data-rate="1" type="button" aria-pressed="false">1×</button>'
+ +'<button class="tts-speed active" data-rate="1.25" type="button" aria-pressed="true">1.25×</button>'
+ +'<button class="tts-speed" data-rate="1.5" type="button" aria-pressed="false">1.5×</button>'
+ +'<button class="tts-speed" data-rate="2" type="button" aria-pressed="false">2×</button></div>'
  +'<div class="tts-now">当前：<span class="tts-now-rate">1.25×</span></div>'
  +'<audio preload="none" src="'+src+'"></audio></div>';
 }
@@ -693,3 +693,14 @@ document.querySelectorAll('.evideo-play').forEach(function(button){
   button.replaceWith(frame);
  });
 });
+
+/* p106 播放器切换组 aria-pressed 同步：女声/男声与倍速此前只有视觉 .active，
+   读屏听不到当前选中项。载入时按 .active 初始化，点击后在冒泡阶段复核同组。 */
+(function(){function syncGroup(btns){btns.forEach(function(b){
+ b.setAttribute('aria-pressed',String(b.classList.contains('active')));});}
+function syncAll(root){syncGroup([].slice.call(root.querySelectorAll('.tts-voice-btn')));
+ syncGroup([].slice.call(root.querySelectorAll('.tts-speed')));}
+syncAll(document);
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('.tts-voice-btn,.tts-speed'):null;
+ if(!b)return;var p=b.closest('.tts-player');if(p)syncAll(p);});})();
