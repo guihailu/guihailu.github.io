@@ -655,3 +655,37 @@ html.dark .tts-buddha{background-image:url("data:image/png;base64,iVBORw0KGgoAAA
 .evideo-alt a{display:inline-block;padding:6px 2px}
 .intro-copy a{display:inline-block;padding:4px 2px}
 .fsgrp button{min-height:32px}
+/* p107 跳到正文落点不描整页黑框（与阅读页 main:focus 同口径） */
+#main-content:focus{outline:none}
+/* p108 新人入口 C 问题卡片（用户 2026-12-30 选 C）：浅鼠尾草柔彩卡，
+   日/夜/护眼同骨架只换卡色；短题上卡，原题在 aria-label 与内页。 */
+.nc-wrap{max-width:1120px;margin:0 auto;padding:8px 24px 80px}
+.nc-back{display:inline-block;color:var(--gold2);font-size:13.5px;font-weight:600;text-decoration:none}
+.nc-hero{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end;padding:44px 0 42px}
+.nc-hero small{color:var(--gold2);letter-spacing:.3em;font-size:13px}
+.nc-hero h1{font-family:"Songti SC",SimSun,serif;font-size:clamp(40px,6vw,66px);line-height:1.15;margin:16px 0 0;color:var(--ink)}
+.nc-side{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 26px;line-height:1.9;color:var(--sub);font-size:15px}
+.nc-side b{color:var(--ink)}
+.nc-q{font-size:15px;color:var(--sub);margin:0 0 20px;letter-spacing:.15em}
+.nc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.nc-card{border-radius:22px;padding:28px 26px;text-decoration:none;color:var(--ink);min-height:214px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.nc-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px var(--shadow)}
+.nc-card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nc-card:nth-child(5n+1){background:#f3e9d2}
+.nc-card:nth-child(5n+2){background:#e6ecdd}
+.nc-card:nth-child(5n+3){background:#f6e3da}
+.nc-card:nth-child(5n+4){background:#e2e9f0}
+.nc-card:nth-child(5n+5){background:#efe6f2}
+html.dark .nc-card:nth-child(5n+1){background:#2a2416}
+html.dark .nc-card:nth-child(5n+2){background:#1d2a1e}
+html.dark .nc-card:nth-child(5n+3){background:#2e201b}
+html.dark .nc-card:nth-child(5n+4){background:#1a2733}
+html.dark .nc-card:nth-child(5n+5){background:#261f30}
+.nc-no{font-size:13px;letter-spacing:.25em;color:var(--gold2)}
+.nc-card h2{font-family:"Songti SC",SimSun,serif;font-size:28px;line-height:1.35;margin:14px 0 10px}
+.nc-card p{color:var(--sub);line-height:1.7;margin:0;font-size:15px}
+.nc-tag{margin-top:auto;padding-top:18px;font-size:13px;color:var(--gold2)}
+.nc-foot{text-align:center;color:var(--sub);line-height:2.1;padding-top:48px;font-size:15px}
+.nc-foot a{color:var(--gold2);font-weight:600}
+.nc-foot .newcomer-note{display:block;margin-top:6px}
+@media(max-width:760px){.nc-hero{grid-template-columns:1fr;gap:24px;padding:32px 0 34px}.nc-grid{grid-template-columns:1fr}.nc-card{min-height:0}.nc-wrap{padding:8px 18px 64px}}
