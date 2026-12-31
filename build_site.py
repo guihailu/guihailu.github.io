@@ -1663,20 +1663,31 @@ def _newcomer_page_body(p):
     )
 
 
+# p108 新人入口 C 问题卡片（用户 2026-12-30 选 C）：短题/副题/标签为编辑拟写，
+# 顺序与链接与 _NEWCOMER_PAGES 一一对应，原题保留在 aria-label 与内页。
+_NEWCOMER_CARDS = [('能开天眼吗？', '普通人离天眼，到底有多远', '天眼 · 法眼'), ('文明的两面', '飞行的车、借运，与三魂七魄', '文明 · 借运'), ('天收不收？', '打生桩、毒誓，背后是谁在管', '主神意志'), ('赌场里的潜规则', '澳门赌场从业者，亲口讲', '人间法'), ('普通人能修仙吗？', '动物和鬼，又是怎么修炼的', '六道诸界'), ('聪明人为何变蠢', '一年亏掉六个亿的那一步', '败运'), ('跳出人生脚本', '为什么你总在一再重演', '脚本 · 重演'), ('她为何还能翻身', '借《地母》看降头与古曼童', '翻身'), ('人、运、局', '从三个人，看懂轮回', '人运局'), ('你遇到的“鬼”', '多半只是“高启强”', '认知层级')]
+
+
 def _newcomer_index_body():
     e = _html.escape
-    items = "".join(
-        f'<li><a href="newcomer-{i + 1:02d}.html">{e(p["date"])} · {e(p["title"])}</a></li>'
-        for i, p in enumerate(_NEWCOMER_PAGES))
+    cards = "".join(
+        f'<a class="nc-card" href="newcomer-{i + 1:02d}.html" '
+        f'aria-label="问题 {i + 1:02d} {e(t)}（原题：{e(p["title"])}）">'
+        f'<span class="nc-no">问题 {i + 1:02d}</span><h2>{e(t)}</h2>'
+        f'<p>{e(s)}</p><span class="nc-tag">{e(g)} · 约3分钟 →</span></a>'
+        for i, ((t, s, g), p) in enumerate(zip(_NEWCOMER_CARDS, _NEWCOMER_PAGES)))
     return (
-        '<div class="yearhead"><a class="back" href="index.html">← 返回首页</a>'
-        '<h1>新人入口</h1><p>看完视频后的下一站 · 10 篇试点新人页 · 每页约 3 分钟</p></div>'
-        '<section class="newcomer">'
-        '<p><strong>给谁看：</strong>刚看完志远行空视频、觉得有意思的新人，不需要任何前置知识。</p>'
-        '<p><strong>怎么读：</strong>每页先给味道（30 秒），再给路径（3 分钟），全文在第三层，不在本页平铺。</p>'
-        '<ol>' + items + '</ol>'
-        '<p>学了一段时间、想直接查全文？去<a href="all.html">全部条目复习</a>。</p>'
-        '<p class="newcomer-note">以上为编辑整理的新人指引，非原典内容。试点页为内部草稿，内容待审。</p></section>'
+        '<section class="nc-wrap">'
+        '<a class="nc-back" href="index.html">← 返回首页</a>'
+        '<div class="nc-hero"><div><small>你心里那个问题</small>'
+        '<h1>挑一个问题，<br>开始读。</h1></div>'
+        '<div class="nc-side"><b>怎么读？</b><br>不用按顺序。哪张卡片戳中你，就点哪张。'
+        '每篇先给味道（30秒），再给路径（3分钟）。</div></div>'
+        '<p class="nc-q">十个问题 · 任选其一</p>'
+        '<div class="nc-grid">' + cards + '</div>'
+        '<div class="nc-foot">读完十篇，想查全文？<a href="all.html">去全部条目 →</a>'
+        '<span class="newcomer-note">以上为编辑整理的新人指引，非原典内容。试点页为内部草稿，内容待审。</span>'
+        '</div></section>'
     )
 
 _home_search = ('<div class="searchbar" id="searchbar" role="search"><div class="searchwrap">'
@@ -2980,7 +2991,7 @@ def _render_page(page_name, page_title, page_desc, body, *, compact=False, inlin
         dl_tag = '<span class="fbtn">📥 本页即离线版</span>'
         globals_tag = ''
     else:
-        css_tag = '<link rel="stylesheet" href="style.v5.css?v=20261222p98">'
+        css_tag = '<link rel="stylesheet" href="style.v5.css?v=20261230p108">'
         js_tag = '<script src="main.v5.js?v=20261229p106" defer></script>'
         dl_tag = '<a class="fbtn" href="归海录_离线版.html" download>📥 离线版下载</a>'
         globals_tag = ('<script>window.__GHL_PAGE__=' + json.dumps(page_name, ensure_ascii=False) +
@@ -3017,6 +3028,7 @@ def _render_page(page_name, page_title, page_desc, body, *, compact=False, inlin
     _canon_tag = f'<link rel="canonical" href="{_canonical}">' if _canonical else ''
     _ogurl_tag = f'<meta property="og:url" content="{_canonical}">' if _canonical else ''
     _robots_tag = '<meta name="robots" content="noindex,follow">' if noindex else ''
+    _paper_tag = 'div' if '<main' in body else 'main'  # p107
     _hero_sub = '志远行空公开分享整理' if page_name == 'index.html' else '归海2026 · 志远行空'
     return _img_dims(f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -3060,9 +3072,9 @@ def _render_page(page_name, page_title, page_desc, body, *, compact=False, inlin
 <div id="progress"></div>
 {_sitebar()}
 {'' if page_name == 'index.html' else '<div class="searchbar" role="search"><div class="searchwrap"><input id="q" type="search" placeholder="搜索全文… 试试：怎么看人 / 烧纸 / 改命" autocomplete="off" aria-label="搜索全文" role="combobox" aria-autocomplete="list" aria-controls="qres" aria-expanded="false"><div id="qres" aria-live="polite" aria-label="搜索结果"></div><p class="search-hint">试试搜：<button type="button" class="qchip" data-q="修行">修行</button><button type="button" class="qchip" data-q="因果">因果</button><button type="button" class="qchip" data-q="福报">福报</button><button type="button" class="qchip" data-q="轮回">轮回</button><button type="button" class="qchip" data-q="孩子">孩子</button><button type="button" class="qchip" data-q="菩萨">菩萨</button></p></div></div>'}
-<div class="paper" id="main-content" tabindex="-1">
+<{_paper_tag} class="paper" id="main-content" tabindex="-1">
 {body}
-</div>
+</{_paper_tag}>
 <footer>
   <div class="foot-orn"><i></i><svg width="22" height="18" viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 6 C39 17 39 27 32 37 C25 27 25 17 32 6 Z"/><path d="M15 13 C23 19 25 29 23 38 C15 34 11 23 15 13 Z"/><path d="M49 13 C41 19 39 29 41 38 C49 34 53 23 49 13 Z"/><path d="M3 25 C11 27 15 33 16 40 C9 40 4 34 3 25 Z"/><path d="M61 25 C53 27 49 33 48 40 C55 40 60 34 61 25 Z"/><path d="M8 44 C20 49 44 49 56 44"/></svg><i></i></div>
   <div class="flinks">
@@ -3208,6 +3220,40 @@ css += '''
 .evideo-alt a{display:inline-block;padding:6px 2px}
 .intro-copy a{display:inline-block;padding:4px 2px}
 .fsgrp button{min-height:32px}
+/* p107 跳到正文落点不描整页黑框（与阅读页 main:focus 同口径） */
+#main-content:focus{outline:none}
+/* p108 新人入口 C 问题卡片（用户 2026-12-30 选 C）：浅鼠尾草柔彩卡，
+   日/夜/护眼同骨架只换卡色；短题上卡，原题在 aria-label 与内页。 */
+.nc-wrap{max-width:1120px;margin:0 auto;padding:8px 24px 80px}
+.nc-back{display:inline-block;color:var(--gold2);font-size:13.5px;font-weight:600;text-decoration:none}
+.nc-hero{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end;padding:44px 0 42px}
+.nc-hero small{color:var(--gold2);letter-spacing:.3em;font-size:13px}
+.nc-hero h1{font-family:"Songti SC",SimSun,serif;font-size:clamp(40px,6vw,66px);line-height:1.15;margin:16px 0 0;color:var(--ink)}
+.nc-side{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 26px;line-height:1.9;color:var(--sub);font-size:15px}
+.nc-side b{color:var(--ink)}
+.nc-q{font-size:15px;color:var(--sub);margin:0 0 20px;letter-spacing:.15em}
+.nc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.nc-card{border-radius:22px;padding:28px 26px;text-decoration:none;color:var(--ink);min-height:214px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.nc-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px var(--shadow)}
+.nc-card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nc-card:nth-child(5n+1){background:#f3e9d2}
+.nc-card:nth-child(5n+2){background:#e6ecdd}
+.nc-card:nth-child(5n+3){background:#f6e3da}
+.nc-card:nth-child(5n+4){background:#e2e9f0}
+.nc-card:nth-child(5n+5){background:#efe6f2}
+html.dark .nc-card:nth-child(5n+1){background:#2a2416}
+html.dark .nc-card:nth-child(5n+2){background:#1d2a1e}
+html.dark .nc-card:nth-child(5n+3){background:#2e201b}
+html.dark .nc-card:nth-child(5n+4){background:#1a2733}
+html.dark .nc-card:nth-child(5n+5){background:#261f30}
+.nc-no{font-size:13px;letter-spacing:.25em;color:var(--gold2)}
+.nc-card h2{font-family:"Songti SC",SimSun,serif;font-size:28px;line-height:1.35;margin:14px 0 10px}
+.nc-card p{color:var(--sub);line-height:1.7;margin:0;font-size:15px}
+.nc-tag{margin-top:auto;padding-top:18px;font-size:13px;color:var(--gold2)}
+.nc-foot{text-align:center;color:var(--sub);line-height:2.1;padding-top:48px;font-size:15px}
+.nc-foot a{color:var(--gold2);font-weight:600}
+.nc-foot .newcomer-note{display:block;margin-top:6px}
+@media(max-width:760px){.nc-hero{grid-template-columns:1fr;gap:24px;padding:32px 0 34px}.nc-grid{grid-template-columns:1fr}.nc-card{min-height:0}.nc-wrap{padding:8px 18px 64px}}
 '''
 # p101 注入块回灌：收藏/展开全部/原音原视频/备注/今日一练/莲花播放器/篇尾块/evideo
 # 此前只在手术版 main.v5.js 里，生成器全量构建即洗（p87/p89/p101 三犯），现入模板。
