@@ -3503,6 +3503,8 @@ for _y in sorted(_pages, key=lambda y: (y == "NODATE", -int(y) if re.fullmatch(r
 for _fn, _cf, _pr in [("board1.html", "weekly", "0.8"), ("board2.html", "weekly", "0.8"),
                       ("board3.html", "weekly", "0.8"), ("board4.html", "weekly", "0.8"),
                       ("topics.html", "weekly", "0.8"), ("newcomer.html", "monthly", "0.7"),
+                      # p109: 新人路线 10 个子页一并入 sitemap
+                      ("newcomer-01.html", "monthly", "0.6"), ("newcomer-02.html", "monthly", "0.6"), ("newcomer-03.html", "monthly", "0.6"), ("newcomer-04.html", "monthly", "0.6"), ("newcomer-05.html", "monthly", "0.6"), ("newcomer-06.html", "monthly", "0.6"), ("newcomer-07.html", "monthly", "0.6"), ("newcomer-08.html", "monthly", "0.6"), ("newcomer-09.html", "monthly", "0.6"), ("newcomer-10.html", "monthly", "0.6"),
                       ("clips.html", "weekly", "0.7"), ("vibe.html", "monthly", "0.6")]:
     _sitemap_urls.append((("https://oceanwards.com/" + _fn), _latest_date, _cf, _pr))
 _sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
