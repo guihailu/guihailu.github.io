@@ -59,7 +59,7 @@ def _merge_strings(el):
  flush()
 entries={}
 for p in sorted(src.glob('*.html')):
- if not re.fullmatch(r'202\d|undated(?:_\d+)?',p.stem):continue
+ if not re.fullmatch(r'20\d{2}|undated(?:_\d+)?',p.stem):continue
  soup=BeautifulSoup(p.read_text(encoding='utf-8'),'html.parser')
  for d in soup.select('details.entry[id]'):
   if d['id'] in entries:continue
@@ -298,7 +298,7 @@ html:not(.dark) .hero .rays{opacity:.85}
 .hero .dust{position:absolute;inset:0;z-index:1;pointer-events:none}
 .hero .dust span{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,230,160,.95),rgba(255,230,160,0) 70%);animation:floatup linear infinite}
 @keyframes floatup{from{transform:translateY(26px);opacity:0}18%{opacity:.9}82%{opacity:.7}to{transform:translateY(-120px);opacity:0}}
-.hero-seal{position:absolute;top:86px;right:4vw;width:clamp(56px,7vw,92px);z-index:4;filter:drop-shadow(0 8px 22px rgba(0,0,0,.4))}
+.hero-seal{position:absolute;top:86px;right:4vw;width:clamp(56px,7vw,92px);height:auto;aspect-ratio:auto;object-fit:contain;z-index:4;filter:drop-shadow(0 8px 22px rgba(0,0,0,.4))}
 .hero .inner{position:relative;padding:120px 20px 90px;max-width:900px;z-index:3}
 .hero h1{margin:10px 0 6px;line-height:1.1}
 .hero h1 img{height:clamp(100px,16.5vw,168px);width:auto;max-width:88vw;filter:drop-shadow(0 6px 44px rgba(0,0,0,.55))}
@@ -673,7 +673,7 @@ def shell(title,body,home=False,sutra=None,path=''):
  f'<meta property="og:type" content="website"><meta property="og:site_name" content="归海录"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{SITEDESC.format(n=len(entries))}">'
  +seo+
  '<script>try{var t=localStorage.getItem(\'ghl_theme\');if(t===\'dark\')document.documentElement.classList.add(\'dark\');else if(t===\'sepia\')document.documentElement.classList.add(\'sepia\');else if(!t&&window.matchMedia(\'(prefers-color-scheme: dark)\').matches)document.documentElement.classList.add(\'dark\')}catch(e){}</script>'
- '<link rel="stylesheet" href="reading.css?v=20261221p97">'+analytics_head()+'</head><body>'
+ '<link rel="stylesheet" href="reading.css?v=20270102p111">'+analytics_head()+'</head><body>'
  +'<a class="skip" href="#main-content">跳到正文</a>'
  +(sutra_bg(sutra) if sutra else '')+
  f'<header><a class="brand" href="index.html" aria-label="归海录 首页"><img class="bimg1" src="{TITLE_GUIHAI}" alt="归海录">'
@@ -877,9 +877,13 @@ hero=('<section class="hero">'
  '<p class="overseas-note">本站在海外发布</p>'
  '<div class="cta"><a class="btn" href="#part1">从第一部开始</a><a class="btn ghost" href="#library">直接查资料库</a></div>'
  '<a class="scrollcue" href="#part1"><span class="arr">↓</span> 向 下 逛 <span class="arr">↓</span></a></div></section>')
-counts={y:0 for y in ['2026','2025','2024']}
+counts={}
 for e in entries.values():
- if e['date'][:4] in counts:counts[e['date'][:4]]+=1
+ m=re.fullmatch(r'(20\d{2})\.html',e['page'])
+ if m:
+  y=m.group(1)
+  counts[y]=counts.get(y,0)+1
+_year_links=''.join(f'<a href="{y}.html"><b>{y} 年</b><span>{counts[y]} 篇</span></a>' for y in sorted(counts,reverse=True))
 total=len(entries)
 # p37 全站已读进度可见化：首页进度块（总数＋四部各自计数／进度条），
 # 数字由 reading.js 按 ghl_read 实时填；静态初值构建时取 len(entries)。
@@ -894,9 +898,7 @@ intro=('<section class="intro reveal" id="firsttime"><p class="lede">不用从�
 library=(f'<section class="library reveal" id="library"><div><h2>完整资料库</h2>'
  f'<p>四部之外的全部原文都在这里：{total} 篇讲课整理，按年份排好，带全文搜索。想查什么，直接去资料库里找。</p></div>'
  '<div class="years">'
- f'<a href="2026.html"><b>2026 年</b><span>{counts["2026"]} 篇</span></a>'
- f'<a href="2025.html"><b>2025 年</b><span>{counts["2025"]} 篇</span></a>'
- f'<a href="2024.html"><b>2024 年</b><span>{counts["2024"]} 篇</span></a>'
+ +_year_links+
  f'<a href="all.html"><b>全部文章</b><span>{total} 篇 · 全文搜索</span></a>'
  '<a href="topics.html" style="grid-column:1/-1"><b>按问题找</b><span>钱 · 工作 · 家人 · 身体 · 命运——按你带着来的问题选篇</span></a></div></section>')
 parts_html=''.join(part_section(b)+(part_divider(b) if i<3 else '') for i,b in enumerate(BOARDS))
